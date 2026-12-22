@@ -115,9 +115,35 @@ const PageTransition = ({ children }) => (
   </motion.div>
 );
 
-const PageWrapper = ({ children, isHome }) => {
+const RecruitmentPaymentNotice = () => (
+  <aside aria-label="Recruitment payment warning" className="max-w-[90rem] mx-auto px-4 sm:px-6 lg:px-12 py-4 font-sans">
+    <div className="bg-white border-l-4 border-amber-500 px-4 py-4 sm:px-6 grid gap-3 lg:grid-cols-2 lg:gap-8 text-sm leading-relaxed text-slate-700">
+      <div>
+        <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-900">
+          <span aria-hidden="true" className="material-symbols-outlined text-xl">shield</span>
+          Recruitment payment warning
+        </p>
+        <p className="mt-1 mb-1 font-outfit text-xl font-bold leading-tight text-[#0f3a5e]">
+          Do not pay anyone for a job or sponsorship
+        </p>
+        <p>Bluegrid Utilities does not charge applicants for interviews, job offers, work placements or Certificates of Sponsorship (CoS). No one is authorised to collect these fees on our behalf.</p>
+      </div>
+      <div className="min-w-0 self-center space-y-1 lg:border-l lg:border-slate-200 lg:pl-6">
+        <p>
+          <strong className="text-[#0f3a5e]">Asked for money?</strong> Keep the messages and report the request privately to{' '}
+          <a className="font-bold text-[#005f9e] underline underline-offset-2 [overflow-wrap:anywhere] focus-visible:outline-2" href="mailto:recruitment@bluegridutilities.com?subject=Recruitment%20payment%20concern">recruitment@bluegridutilities.com</a>.
+          {' '}Do not email bank details or identity documents.
+        </p>
+        <p><strong className="text-[#0f3a5e]">Already paid?</strong> Contact your bank or payment provider immediately.</p>
+      </div>
+    </div>
+  </aside>
+);
+
+const PageWrapper = ({ children, isHome, recruitment }) => {
   return (
     <div className={isHome ? "" : "pt-[130px] md:pt-[150px] lg:pt-[165px]"}>
+      {recruitment && <RecruitmentPaymentNotice />}
       {children}
     </div>
   );
@@ -338,7 +364,7 @@ const AnimatedRoutes = () => {
         path="/career"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <CareerPage />
             </PageWrapper>
           </PageTransition>
@@ -348,7 +374,7 @@ const AnimatedRoutes = () => {
         path="/careers"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <CareerPage />
             </PageWrapper>
           </PageTransition>
@@ -360,7 +386,7 @@ const AnimatedRoutes = () => {
         path="/careers/jobs"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <VacanciesPage />
             </PageWrapper>
           </PageTransition>
@@ -372,7 +398,7 @@ const AnimatedRoutes = () => {
         path="/careers/jobs/:slug"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <VacancyDetailPage />
             </PageWrapper>
           </PageTransition>
@@ -382,7 +408,7 @@ const AnimatedRoutes = () => {
         path="/careers/water-meter-installation-operative"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <VacancyDetailPage />
             </PageWrapper>
           </PageTransition>
@@ -392,7 +418,7 @@ const AnimatedRoutes = () => {
         path="/careers/:slug"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <VacancyDetailPage />
             </PageWrapper>
           </PageTransition>
@@ -438,7 +464,7 @@ const AnimatedRoutes = () => {
         path="/apply"
         element={
           <PageTransition>
-            <PageWrapper>
+            <PageWrapper recruitment>
               <ApplyPage />
             </PageWrapper>
           </PageTransition>
