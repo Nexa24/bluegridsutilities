@@ -27,17 +27,8 @@ const SECTIONS = [
     title: 'What information we collect',
     body: (
       <>
-        <p>When you apply through our online application form, we collect:</p>
-        <ul>
-          <li>your name, email address and phone number</li>
-          <li>your current town and, if you give it, your postcode</li>
-          <li>your right-to-work status in the UK and whether you need visa sponsorship</li>
-          <li>your driving licence status</li>
-          <li>the cards, tickets and qualifications you tell us you hold</li>
-          <li>your experience, your interview availability and your earliest start date</li>
-          <li>your engagement preference and, where relevant, your CIS status</li>
-          <li>your CV, if you upload one, and anything it contains</li>
-        </ul>
+        <p>When you apply, we receive your name, email address, vacancy reference and the information you provide about your experience and availability.</p>
+        <p>You can also include your telephone number, town or city, relevant qualifications and a CV.</p>
         <p>Please do not include information in your CV that we do not need, such as your date of birth, a photograph or health information.</p>
       </>
     ),
@@ -51,7 +42,7 @@ const SECTIONS = [
           We use your information to assess your application against the requirements of the role, to contact you about your application and to
           arrange interviews. If you are offered a role, we will ask for further information, such as right-to-work documents, before you start.
         </p>
-        <p>Your application is sent securely to our recruitment mailbox and is seen by the people involved in recruiting for the role.</p>
+        <p>Applications go to our recruitment mailbox for review by the people involved in hiring for the role. If you prepare an email draft, we only receive it when you send it from your email app.</p>
       </>
     ),
   },
