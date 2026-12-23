@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
+import CookieSettings from './CookieSettings';
 import logo from '../assets/images/logo.png';
 
 const LinkedInIcon = () => (
@@ -134,6 +135,7 @@ export default function Footer() {
 
         <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/15 py-5 text-[13px] leading-5 text-slate-400">
           <p>© {new Date().getFullYear()} Bluegrid Technology Ltd. All rights reserved.</p>
+          <CookieSettings />
         </div>
       </div>
     </footer>
