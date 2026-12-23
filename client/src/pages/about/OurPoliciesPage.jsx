@@ -191,6 +191,24 @@ const OurPoliciesPage = () => {
             </div>
           </div>
 
+          <section id="cookies" aria-labelledby="cookies-title" className="scroll-mt-40 mb-12 border-t-4 border-[#005f9e] bg-[#f3f7fa] p-5 sm:p-8 md:p-10 text-left text-base leading-7 text-slate-700">
+            <h2 id="cookies-title" className="text-2xl md:text-3xl font-bold text-[#0f3a5e] tracking-tight">Cookie policy</h2>
+            <p className="mt-3 max-w-3xl">Bluegrid Utilities uses a single optional cookie to remember that you have seen our notice. You can use the public website and apply for jobs without it. We do not set advertising or analytics cookies.</p>
+            <div className="mt-5 grid gap-5 md:grid-cols-2 md:gap-10">
+              <div>
+                <h3 className="font-semibold text-[#0f3a5e]">This tab only</h3>
+                <p className="mt-1">We use a temporary entry called <code className="text-sm [overflow-wrap:anywhere]">bg_notice_tab_v1</code> in your browser’s session storage. It lasts for this tab’s session. Selecting this option also removes the 180-day cookie.</p>
+              </div>
+              <div>
+                <h3 className="font-semibold text-[#0f3a5e]">Allow cookie</h3>
+                <p className="mt-1">We store <code className="text-sm [overflow-wrap:anywhere]">__Host-bg_notice_v1</code> for 180 days in this browser. Its only value is 1. It does not contain your name, contact details or a unique visitor ID.</p>
+              </div>
+            </div>
+            <p className="mt-5">To change your choice, open <strong>Cookie settings</strong> at the bottom of any page and select <strong>Save settings</strong>. Clearing or blocking site data may cause the notice to reappear.</p>
+            <p className="mt-3">We load fonts and icons from Google Fonts. Your browser contacts Google to fetch these files. If you follow a link to another website, that website’s own privacy and cookie policies apply.</p>
+            <p className="mt-3">Questions? Email <a className="text-[#005f9e] underline underline-offset-4 [overflow-wrap:anywhere]" href="mailto:enquiries@bluegridutilities.com">enquiries@bluegridutilities.com</a>.</p>
+          </section>
+
           {/* Footer Call to Action Banner */}
           <div className="bg-[#0f3a5e] text-white p-8 sm:p-12 border border-[#0f3a5e] rounded-none shadow-xl text-left relative overflow-hidden">
             <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-[#005f9e]/30 rounded-none blur-3xl pointer-events-none" />
