@@ -108,7 +108,7 @@ export default function CookieSettings() {
             <ControlsIcon /> Settings
           </button>
         </div>
-        <p className="mt-1.5">May we save one cookie to hide this notice for 180 days?</p>
+        <p className="mt-1.5 [text-wrap:balance]">May we save one cookie to hide this notice for 180&nbsp;days?</p>
         <div className="mt-3 grid grid-cols-2 gap-2">
           <button type="button" className={action} onClick={() => save('tab')}>This tab only</button>
           <button type="button" className={action} onClick={() => save('remember')}>Allow cookie</button>
@@ -117,7 +117,7 @@ export default function CookieSettings() {
     )}
 
     <dialog ref={dialog} aria-labelledby="bg-cookie-title" aria-describedby="bg-cookie-summary"
-      className="fixed inset-0 m-auto w-[calc(100%_-_1.5rem)] max-w-[26rem] max-h-[85dvh] overflow-y-auto overscroll-contain rounded-xl p-5 text-left font-sans text-sm leading-5 text-slate-700 shadow-2xl backdrop:bg-slate-950/50 sm:p-6">
+      className="fixed inset-0 m-auto w-[calc(100%_-_1.5rem)] max-w-[26rem] max-h-[85dvh] overflow-y-auto overscroll-contain rounded-xl p-4 text-left font-sans text-sm leading-5 text-slate-700 shadow-2xl backdrop:bg-slate-950/50 sm:p-6">
       <div className="flex items-center justify-between">
         <img src={logo} alt="Bluegrid Utilities" className="h-auto w-[122px]" />
         <button type="button" aria-label="Close cookie settings" onClick={() => dialog.current.close()}
@@ -125,15 +125,15 @@ export default function CookieSettings() {
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round"><path d="m4 4 12 12M4 16 16 4"/></svg>
         </button>
       </div>
-      <h2 id="bg-cookie-title" className="mt-4 text-xl font-bold text-[#0f3a5e]">Cookie settings</h2>
-      <p id="bg-cookie-summary" className="mt-2">Choose how long to hide the notice. We do not use advertising or analytics cookies on our public pages.</p>
-      <fieldset className="my-4 space-y-2">
+      <h2 id="bg-cookie-title" className="mt-2 sm:mt-3 text-xl font-bold text-[#0f3a5e]">Cookie settings</h2>
+      <p id="bg-cookie-summary" className="mt-1">We do not use advertising or analytics cookies.</p>
+      <fieldset className="my-3 space-y-2 sm:my-4">
         <legend className="sr-only">How long should we remember your choice?</legend>
         {[
-          ['tab', 'This tab only', 'Use temporary tab storage and remove any saved notice cookie.'],
-          ['remember', 'Remember for 180 days', 'Save one cookie in this browser. It contains no personal details.'],
+          ['tab', 'This tab only', 'Removes the notice cookie and uses tab storage.'],
+          ['remember', 'Remember for 180 days', 'Hide the notice with one cookie in this browser.'],
         ].map(([value, label, info]) => (
-          <label key={value} className={'flex cursor-pointer gap-3 rounded-lg border p-3 ' + (value === option ? 'border-[#005f9e] bg-sky-50' : 'border-slate-300')}>
+          <label key={value} className={'flex cursor-pointer gap-2.5 rounded-lg border p-2 sm:p-3 ' + (value === option ? 'border-[#005f9e] bg-sky-50' : 'border-slate-300')}>
             <input type="radio" name="notice-duration" value={value} checked={option === value} onChange={() => setOption(value)} className="mt-0.5 size-4 shrink-0 accent-[#005f9e]" />
             <span><strong className="block mb-1 text-[#0f3a5e]">{label}</strong>{info}</span>
           </label>
