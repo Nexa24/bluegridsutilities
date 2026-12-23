@@ -17,6 +17,10 @@ const line = (value, max) => typeof value === 'string' ? value.replace(/[\x00-\x
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
   const reject = status => res.status(status).json({ sent: false });
+  if (req.method === 'GET') {
+    const ready = Boolean(process.env.SMTP_USER && process.env.SMTP_PASS && process.env.SMTP_HOST);
+    return res.status(200).json({ ready });
+  }
   if (req.method !== 'POST') return reject(405);
   if (!/^application\/json\b/i.test(req.headers['content-type'] || '')) return reject(415);
   if (req.headers['sec-fetch-site'] === 'cross-site') return reject(403);
