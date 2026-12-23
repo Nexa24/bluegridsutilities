@@ -21,7 +21,7 @@ const socialLinks = [
 ];
 
 const contactItems = [
-  { label: 'General enquiries', value: 'enquiries@bluegridutilities.com', href: 'mailto:enquiries@bluegridutilities.com' },
+  { label: 'General and project enquiries', value: 'enquiries@bluegridutilities.com', href: 'mailto:enquiries@bluegridutilities.com' },
   { label: 'Recruitment', value: 'recruitment@bluegridutilities.com', href: 'mailto:recruitment@bluegridutilities.com' },
   { label: 'Telephone', value: '+44 20 3488 0934', href: 'tel:+442034880934' },
 ];
@@ -68,13 +68,15 @@ const Footer = () => {
                 className="h-11 w-auto object-contain brightness-0 invert opacity-95"
               />
             </Link>
-            <address className="not-italic text-sm leading-relaxed text-slate-400 space-y-1.5">
-              <p className="text-white font-semibold">Bluegrid Technology Ltd, trading as Bluegrid Utilities</p>
-              <p>Registered in England and Wales. Company No. <span className="text-white font-semibold">16442340</span></p>
-              <p>
-                <span className="text-slate-300 font-semibold">Registered office:</span> Office 68, Spaces, The Maylands Building, Maylands Avenue, Hemel Hempstead Industrial Estate, Hemel Hempstead, England, HP2 7TG
-              </p>
-            </address>
+            <div id="company-details" className="text-sm leading-relaxed text-slate-300 space-y-2">
+              <p><strong className="text-white">Bluegrid Technology Ltd</strong> trading as Bluegrid Utilities</p>
+              <p>Registered in England and Wales · No. 16442340</p>
+              <address className="not-italic">
+                Office 68, Spaces, The Marylands Building<br />
+                Maylands Avenue, Hemel Hempstead Industrial Estate<br />
+                Hemel Hempstead, England, HP2 7TG
+              </address>
+            </div>
           </motion.div>
 
           {/* Contact */}
@@ -85,7 +87,7 @@ const Footer = () => {
                 <div key={label}>
                   <dt className="text-xs text-slate-400 font-semibold">{label}</dt>
                   <dd>
-                    <a href={href} className="text-nav text-white hover:text-[#005f9e] transition-colors break-words">
+                    <a href={href} className="text-nav text-white hover:text-[#005f9e] transition-colors [overflow-wrap:anywhere]">
                       {value}
                     </a>
                   </dd>
@@ -138,7 +140,7 @@ const Footer = () => {
       {/* Copyright */}
       <div className="border-t border-slate-800 bg-[#070d19] py-5">
         <p className="max-w-[90rem] mx-auto px-6 sm:px-8 lg:px-12 text-xs text-slate-400 text-center sm:text-left">
-          © 2026 Bluegrid Technology Ltd. All rights reserved.
+          © {new Date().getFullYear()} Bluegrid Technology Ltd. All rights reserved.
         </p>
       </div>
     </footer>

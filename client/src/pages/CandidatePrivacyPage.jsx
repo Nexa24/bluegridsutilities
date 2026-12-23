@@ -18,7 +18,7 @@ const SECTIONS = [
           Bluegrid Utilities is the trading name of Bluegrid Technology Ltd, a company registered in England and Wales (company number 16442340).
           Bluegrid Technology Ltd is responsible for the personal information you give us when you apply for a job.
         </p>
-        <p>Registered office: Office 68, Spaces, The Maylands Building, Maylands Avenue, Hemel Hempstead Industrial Estate, Hemel Hempstead, England, HP2 7TG.</p>
+        <p>Our <a className="underline" href="#company-details">registered address</a> is in the footer of this page.</p>
       </>
     ),
   },

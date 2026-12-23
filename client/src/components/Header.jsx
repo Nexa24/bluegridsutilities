@@ -308,10 +308,10 @@ const Header = () => {
           <div className="flex items-center shrink-0 gap-2 sm:gap-3 ml-2 lg:ml-4 my-auto">
             {/* Discuss Project Button */}
             <Link
-              to="/contact"
+              to="/contact?subject=Project"
               className="text-nav bg-[#005f9e] hover:bg-[#004c80] text-white transition-all duration-200 px-4 lg:px-5 py-2 sm:py-2.5 rounded-lg font-semibold font-outfit flex items-center justify-center whitespace-nowrap shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] cursor-pointer shrink-0"
             >
-              <span className="lg:hidden">Contact</span>
+              <span className="lg:hidden">Discuss project</span>
               <span className="hidden lg:inline">Discuss Project</span>
             </Link>
 
@@ -519,7 +519,7 @@ const Header = () => {
                 {/* Mobile Drawer CTA */}
                 <div className="pt-2">
                   <Link
-                    to="/contact"
+                    to="/contact?subject=Project"
                     onClick={() => setIsMenuOpen(false)}
                     className="text-nav w-full bg-[#005f9e] hover:bg-[#004c80] text-white py-3 px-4 rounded-lg font-semibold text-center font-outfit flex items-center justify-center gap-2 shadow-sm active:scale-[0.98] transition-all"
                   >

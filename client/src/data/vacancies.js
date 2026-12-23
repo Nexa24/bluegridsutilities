@@ -1,110 +1,63 @@
-// Vacancy data shape, defined once for the client. Used as the offline fallback when the API cannot
-// be reached, and shared by the vacancies list, vacancy detail and application pages.
-// The server keeps its own copy in server/src/controllers/careers.controller.js - keep the two in sync.
-// CONFIRM (Bluegrid): pay, working pattern, engagement types, sponsorship and driving wording.
-
-export const DEFAULT_VACANCY_SLUG = 'water-meter-installation-operative';
-
+// Public recruitment rounds. Never reuse a closed role's URL or reference.
+const january = { closingDate: '2027-01-31T00:00:00Z', deadline: '30 January 2027', town: 'Coventry', status: 'published' };
 export const VACANCIES = [
   {
-    id: 'JOB-BG-01',
-    slug: 'water-meter-installation-operative',
+    ...january,
+    slug: 'water-meter-operative-coventry-2027', reference: 'BG-WM-0127',
     title: 'Water Meter Installation Operative – Digging & Reinstatement',
-    shortTitle: 'Water Meter Installation Operative',
-    town: 'Coventry',
-    reference: 'BG-WM-COV-2026',
-    category: 'Field operations',
-    location: 'Coventry and surrounding operational areas',
-    employmentType: 'Permanent full-time or CIS subcontract',
-    engagementTypes: ['Permanent full-time (PAYE employment)', 'Self-employed CIS subcontract'],
-    workingPattern: 'Monday – Friday (standard site hours)',
-    salaryRate: 'Permanent PAYE: £34,000 per annum | CIS subcontract: £180–£220 per authorised working day',
-    openingDate: '2026-03-01T08:00:00Z',
-    closingDate: '2026-10-31T17:00:00Z',
-    status: 'published',
-    roleSummary:
-      'Physical field delivery role carrying out smart water meter installations, manual excavation, trenching, boundary box placement and street-works reinstatement across authorised project areas. Operatives work under direct supervision adhering strictly to approved RAMS (risk assessments and method statements) and utility procedures.',
-    keyResponsibilities: [
-      'Carry out manual digging, chamber excavation and boundary box exposure in accordance with approved utility drawings and HSG47 safe digging guidelines.',
-      'Install and exchange smart water meters and associated fittings compliant with client technical requirements.',
-      'Perform clean water jointing, leak testing and seal verification following approved procedures.',
-      'Carry out first-time surface reinstatement on footways, verges and modular paving to required street-works specifications.',
-      'Accurately record installation serial numbers, photographic completion evidence and operational reports on mobile field devices.',
-      'Adhere strictly to site safety controls, PPE requirements, customer care protocols and traffic-management arrangements.',
+    category: 'Field operations', location: 'Coventry and surrounding areas', workingPattern: 'Monday to Friday',
+    summary: 'Work in a field crew to install smart water meters and restore the footway around each installation.',
+    tasks: [
+      'Check site plans and follow safe digging procedures to expose boundary boxes.',
+      'Fit or exchange meters, check for leaks and record the meter serial number.',
+      'Reinstate paving and other surfaces, take completion photos and leave the site safe for residents.'
     ],
-    essentialRequirements: [
-      'Physical fitness and willingness to perform manual outdoor excavation and reinstatement work in all weather conditions.',
-      'Proven reliability, strong punctuality and a safety-first mindset on operational utility sites.',
-      'Clear communication skills and professional conduct when interfacing with residents and customers.',
-      'Ability to follow detailed RAMS, technical instructions and supervisor direction.',
-      'Eligible to live and work in the United Kingdom without restriction.',
-    ],
-    desirableRequirements: [
-      'Prior experience in clean water distribution, utility groundworks or street-works reinstatement.',
-      'Demonstrated experience using CAT and Genny cable location equipment.',
-      'Experience with mobile digital completion reporting systems.',
-    ],
-    requiredCardsLicences: [
-      'Full valid UK driving licence (preferred for team mobility).',
-      'EUSR National Water Hygiene Card (or commitment to complete during induction).',
-      'EUSR SHEA Water Safety Passport (or commitment to complete).',
-      'NRSWA Street Works Operative Card (Units 1–5, 8) advantageous.',
-    ],
-    rightToWorkSponsorship:
-      'Applicants must possess existing right to work in the UK. Bluegrid Utilities does not provide visa sponsorship for this vacancy.',
-    seoTitle: 'Water Meter Installation Operative – Coventry',
-    seoDescription:
-      'Apply for Water Meter Installation Operative with Bluegrid Utilities in Coventry. View role requirements, working details, closing date and application route.',
+    skills: 'Tell us about your experience of outdoor work, digging or reinstatement. Include any current street works, National Water Hygiene or SHEA Water cards and their expiry dates.'
   },
+  {
+    ...january,
+    slug: 'senior-office-administrator-coventry-2027', reference: 'BG-HR-0127',
+    title: 'Senior Office Administrator – HR & Operations',
+    category: 'HR and operations', location: 'Coventry', workingPattern: 'Office-based',
+    summary: 'Coordinate recruitment and onboarding, and make sure field teams have the information they need before starting work.',
+    tasks: [
+      'Arrange interviews and let candidates know what happens next.',
+      'Check onboarding paperwork, follow up missing information and maintain confidential staff records.',
+      'Keep crew lists up to date and tell supervisors about changes to availability and site arrangements.'
+    ],
+    skills: 'Describe how you have managed confidential records, organised a busy diary or coordinated work between an office and a site team.'
+  },
+  {
+    ...january,
+    slug: 'utilities-infrastructure-engineer-water-2027', reference: 'BG-ENG-0127',
+    title: 'Utilities Infrastructure Engineer – Water',
+    category: 'Engineering', location: 'Coventry',
+    summary: 'Help plan water infrastructure work and resolve technical questions from site teams, from the first drawing through to handover.',
+    tasks: [
+      'Review drawings and site records to identify access constraints and risks before work starts.',
+      'Work with supervisors to resolve technical queries and refer changes in scope to the project lead.',
+      'Check measurements, photographs and completion records for the client handover.'
+    ],
+    skills: 'Tell us about a water project you have worked on, how you used technical drawings and how you dealt with an issue on site.'
+  },
+  {
+    slug: 'water-meter-installation-operative', reference: 'BG-WM-COV-2026', status: 'closed',
+    title: 'Water Meter Installation Operative – Digging & Reinstatement', location: 'Coventry',
+    closingDate: '2026-10-31T17:00:00Z', deadline: '31 October 2026'
+  }
 ];
 
-/** Open = published (or status unknown, as returned by the list API) and not past its closing time. */
-export const isVacancyOpen = (v) => {
-  if (!v) return false;
-  if (v.isOpen === false) return false;
-  if (v.status && v.status !== 'published') return false;
-  if (v.closingDate && Date.now() > new Date(v.closingDate).getTime()) return false;
-  return true;
-};
+export const isVacancyOpen = (v) => Boolean(v && v.status === 'published' && Date.now() < Date.parse(v.closingDate));
+export const findLocalVacancy = (slug) => VACANCIES.find((v) => v.slug === slug);
+export const DEFAULT_VACANCY_SLUG = 'water-meter-operative-coventry-2027';
+export const RECRUITMENT = 'recruitment@bluegridutilities.com';
+export const ENQUIRIES = 'enquiries@bluegridutilities.com';
+export const TOPICS = ['General', 'Project', 'Project management', 'Supplier', 'Recruitment', 'Other'];
 
-export const formatDate = (iso) => {
-  if (!iso) return 'To be confirmed';
-  const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return 'To be confirmed';
-  return d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
-};
-
-export const payText = (v) => v?.salaryRate || 'To be confirmed';
-
-export const findLocalVacancy = (slug) => VACANCIES.find((v) => v.slug === slug) || null;
-
-const getJson = async (url) => {
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
-  const type = res.headers.get('content-type') || '';
-  if (!type.includes('application/json')) throw new Error('API not available');
-  return { status: res.status, body: await res.json() };
-};
-
-/** Open vacancies. Falls back to the local copy if the API is unreachable. */
-export const fetchVacancies = async () => {
-  try {
-    const { status, body } = await getJson('/api/careers/vacancies');
-    if (status === 200 && body?.success && Array.isArray(body.data)) return body.data.filter(isVacancyOpen);
-    throw new Error('Unexpected response');
-  } catch {
-    return VACANCIES.filter(isVacancyOpen);
-  }
-};
-
-/** One vacancy by slug: { state: 'ok' | 'notfound', vacancy }. Falls back to local data if the API is unreachable. */
-export const fetchVacancy = async (slug) => {
-  try {
-    const { status, body } = await getJson(`/api/careers/vacancies/${encodeURIComponent(slug)}`);
-    if (status === 404) return { state: 'notfound', vacancy: null };
-    if (status === 200 && body?.success && body.data) return { state: 'ok', vacancy: body.data };
-    throw new Error('Unexpected response');
-  } catch {
-    const local = findLocalVacancy(slug);
-    return local ? { state: 'ok', vacancy: { ...local, isOpen: isVacancyOpen(local) } } : { state: 'notfound', vacancy: null };
-  }
+export const formatDate = (iso) => VACANCIES.find(v => v.closingDate === iso)?.deadline || (iso ? new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' }) : '');
+export const payText = v => v?.salaryRate || '';
+export const fetchVacancies = async () => VACANCIES.filter(isVacancyOpen);
+export const fetchVacancy = async slug => {
+  const vacancy = findLocalVacancy(slug);
+  return vacancy ? { state: 'ok', vacancy: { ...vacancy, isOpen: isVacancyOpen(vacancy) } } : { state: 'notfound', vacancy: null };
 };

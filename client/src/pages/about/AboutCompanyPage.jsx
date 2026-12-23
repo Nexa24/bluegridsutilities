@@ -141,81 +141,19 @@ const AboutCompanyPage = () => {
                   Who We Are
                 </span>
                 <h2 className="text-h2 md:text-h2-lg font-bold text-[#0f3a5e] tracking-tight font-outfit">
-                  A Structured Approach to Utility Delivery
+                  Water metering and street works
                 </h2>
                 <p className="text-body md:text-body-lg text-[#1f2937] font-medium leading-relaxed">
-                  We are developing Bluegrid through controlled mobilisation, clear project management, accountable field coordination and accurate reporting. Our aim is to support authorised utility programmes safely, professionally and in line with the requirements of each project.
+                  Our crews install and exchange water meters, expose boundary boxes and reinstate footways. Project teams plan each visit, coordinate work on site and keep clients informed.
                 </p>
                 <p className="text-body md:text-body-lg text-[#1f2937] leading-relaxed font-medium">
-                  We do not measure credibility by slogans or unsupported scale. We focus on the fundamentals that matter in field delivery: competent people, clear responsibilities, reliable information, safe working and prompt escalation when conditions change.
+                  We check site conditions before digging, explain the work to residents and record the finished installation. If conditions change, the crew stops and raises the issue with the project lead.
                 </p>
               </div>
             </div>
 
-            {/* Right: Company Profile Boxy Card */}
-            <div className="lg:col-span-5 flex flex-col">
-              <div className="bg-[#0f3a5e] text-white p-8 sm:p-10 rounded-none border border-[#0f3a5e] shadow-xl flex flex-col justify-between h-full relative overflow-hidden">
-                <div className="absolute -right-10 -bottom-10 w-64 h-64 bg-[#005f9e]/30 rounded-none blur-3xl pointer-events-none" />
-
-                <div className="relative z-10 space-y-6">
-                  <div className="border-b border-white/15 pb-4">
-                    <span className="text-[#005f9e] font-bold text-xs tracking-widest block mb-1 font-outfit">
-                      Official Details
-                    </span>
-                    <h3 className="text-h3 md:text-h3-lg font-bold tracking-tight text-white font-outfit">
-                      Official Company Details
-                    </h3>
-                  </div>
-
-                  <div className="space-y-4 text-sm">
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-none">
-                      <p className="text-[10px] font-bold text-[#60a5fa] tracking-widest mb-1 font-outfit">Trading Name</p>
-                      <p className="text-body md:text-body-lg font-bold text-white">Bluegrid Utilities</p>
-                    </div>
-
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-none">
-                      <p className="text-[10px] font-bold text-[#60a5fa] tracking-widest mb-1 font-outfit">Legal Entity</p>
-                      <p className="text-body md:text-body-lg font-bold text-white">Bluegrid Technology Ltd</p>
-                    </div>
-
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-none">
-                      <p className="text-[10px] font-bold text-[#60a5fa] tracking-widest mb-1 font-outfit">Company Number</p>
-                      <p className="text-body md:text-body-lg font-bold text-white tracking-wider">16442340</p>
-                    </div>
-
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-none">
-                      <p className="text-[10px] font-bold text-[#60a5fa] tracking-widest mb-1 font-outfit uppercase">Operations Office</p>
-                      <address className="not-italic text-sm font-semibold text-slate-200 leading-snug">
-                        Office 68, Spaces, The Maylands Building<br />
-                        Hemel Hempstead, HP2 7TG<br />
-                        United Kingdom
-                      </address>
-                    </div>
-
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-none">
-                      <p className="text-[10px] font-bold text-[#60a5fa] tracking-widest mb-1 font-outfit uppercase">Registered Office</p>
-                      <address className="not-italic text-sm font-semibold text-slate-200 leading-snug">
-                        Office 68, Spaces, The Maylands Building<br />
-                        Maylands Avenue, Hemel Hempstead Industrial Estate<br />
-                        Hemel Hempstead, England, HP2 7TG
-                      </address>
-                    </div>
-
-                    <div className="bg-white/5 border border-white/10 p-4 rounded-none">
-                      <p className="text-[10px] font-bold text-[#60a5fa] tracking-widest mb-1 font-outfit uppercase">Company Status</p>
-                      <p className="text-body md:text-body-lg font-bold text-emerald-400">Active</p>
-                    </div>
-                  </div>
-                </div>
-
-                <div className="mt-8 pt-4 border-t border-white/15 relative z-10 flex items-center justify-between text-xs font-bold text-slate-300 font-outfit">
-                  <span className="flex items-center gap-2">
-                    <span className="w-2 h-2 rounded-none bg-[#005f9e]" />
-                    Registered in England &amp; Wales
-                  </span>
-                  <span className="text-[#60a5fa]">Active Status</span>
-                </div>
-              </div>
+            <div className="lg:col-span-5 min-w-0" id="leadership">
+              <MemberCard member={departmentTeams[0].members[0]} />
             </div>
 
           </div>
@@ -269,77 +207,23 @@ const AboutCompanyPage = () => {
             </div>
           </div>
 
-          {/* ORGANISATION SECTION (Pack 02) */}
-          <div className="mb-20 bg-[#f3f7fa] border border-slate-200 p-8 sm:p-12 text-left">
-            <div className="max-w-3xl">
-              <span className="inline-block px-3.5 py-1.5 rounded-none bg-[#005f9e] text-white text-xs font-black tracking-widest mb-3 font-outfit uppercase">
-                Organisation
-              </span>
-              <h2 className="text-h2 md:text-h2-lg font-bold text-[#0f3a5e] tracking-tight font-outfit mb-4">
-                Clear Accountability
-              </h2>
-              <p className="text-body md:text-body-lg text-[#1f2937] leading-relaxed font-medium">
-                Bluegrid operates through a defined management and project-support structure, with operational matters escalated through the project-management line to director level where required. This helps maintain clear accountability for delivery, commercial decisions, external representation and material risk.
-              </p>
-            </div>
-          </div>
-
-          {/* LEADERSHIP SECTION (Pack 02: Approved Statutory Leadership Only) */}
-          <div className="mb-20 text-left">
-            <div className="max-w-3xl mb-12">
-              <span className="inline-block px-3.5 py-1.5 rounded-none bg-[#005f9e]/10 text-[#005f9e] text-xs font-black tracking-widest mb-3 font-outfit border border-[#005f9e]/20 uppercase">
-                Leadership
-              </span>
-              <h2 className="text-h2 md:text-h2-lg font-bold text-[#0f3a5e] tracking-tight leading-tight font-outfit">
-                Company Leadership
-              </h2>
-              <p className="text-body md:text-body-lg mt-4 text-[#1f2937] leading-relaxed font-medium">
-                Statutory directors maintaining corporate governance, operational standards and commercial accountability.
-              </p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row flex-wrap gap-8 justify-start items-stretch">
-              {departmentTeams[0].members.map((member) => (
-                <MemberCard key={member.name} member={member} />
-              ))}
-            </div>
-          </div>
-
-          {/* RESPONSIBLE GROWTH SECTION (Pack 02) */}
-          <div className="mb-20 bg-slate-100 border border-slate-200 p-8 sm:p-12 text-left">
-            <div className="max-w-3xl">
-              <span className="inline-block px-3.5 py-1.5 rounded-none bg-[#005f9e] text-white text-xs font-black tracking-widest mb-3 font-outfit uppercase">
-                Responsible Growth
-              </span>
-              <h2 className="text-h2 md:text-h2-lg font-bold text-[#0f3a5e] tracking-tight font-outfit mb-4">
-                Growing Capability Responsibly
-              </h2>
-              <p className="text-body md:text-body-lg text-[#1f2937] leading-relaxed font-medium">
-                As Bluegrid grows, public claims must remain aligned with the Company’s actual workforce, contracts, resources, accreditations and geographical capability. We would rather describe a capability accurately than overstate what can be delivered.
-              </p>
-            </div>
-          </div>
-
           {/* FINAL CTA BANNER */}
           <div className="bg-[#0f3a5e] text-white p-8 sm:p-12 md:p-14 rounded-none shadow-xl text-left relative overflow-hidden flex flex-col md:flex-row items-start md:items-center justify-between gap-8 border border-[#0f3a5e]">
             <div className="max-w-2xl space-y-3 relative z-10">
-              <span className="text-[#60a5fa] font-bold text-xs tracking-widest font-outfit block uppercase">
-                Bluegrid Utilities
-              </span>
               <h3 className="text-h2 md:text-h2-lg font-bold tracking-tight text-white font-outfit">
-                Discuss Your Utility Infrastructure Requirements
+                Discuss a project
               </h3>
               <p className="text-slate-200 text-xs sm:text-sm leading-relaxed font-medium">
-                Contact our operational management team today to discuss project mobilisation, workforce support or field delivery.
+                Tell us where the work is, what needs doing and your planned start date.
               </p>
             </div>
 
             <div className="shrink-0 relative z-10 flex flex-wrap gap-4">
               <Link 
-                to="/contact"
+                to="/contact?subject=Project"
                 className="text-nav inline-flex items-center gap-2 bg-[#005f9e] hover:bg-[#004c80] text-white font-bold tracking-wide px-8 py-4 rounded-none border border-white/20 transition-all duration-300 shadow-lg active:scale-95 font-outfit uppercase"
               >
-                <span>Discuss a Project</span>
+                <span>Contact the project team</span>
                 <span className="material-symbols-outlined text-sm">arrow_forward</span>
               </Link>
               <Link 

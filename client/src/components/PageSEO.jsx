@@ -44,7 +44,7 @@ const seoMatrix = {
   },
   '/careers/jobs': {
     title: 'Current Vacancies | Bluegrid Utilities',
-    description: 'All vacancies currently approved for recruitment with Bluegrid Utilities. View live roles, closing dates and verified requirements.',
+    description: 'Browse current vacancies and check the closing date, responsibilities and application details for each role.',
   },
   '/news': {
     title: 'News & Operational Updates | Bluegrid Utilities',
@@ -52,7 +52,7 @@ const seoMatrix = {
   },
   '/contact': {
     title: 'Contact Bluegrid Utilities | Project & Careers Enquiries',
-    description: 'For project, business or recruitment enquiries, contact Bluegrid Utilities. Operations and registered office in Hemel Hempstead.',
+    description: 'Contact our project team, send a general enquiry or find out how to apply for a vacancy.',
   },
   '/policies': {
     title: 'Policies & Company Information | Bluegrid Utilities',
