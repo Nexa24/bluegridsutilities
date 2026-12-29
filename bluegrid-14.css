@@ -3114,3 +3114,79 @@ footer.foot12 .contacts12>a strong{display:block;font-size:.91rem;margin-bottom:
 .safe14 a{font-weight:bold;text-decoration:underline;text-underline-offset:.2em}
 .complaint14{margin:.5rem 0 0;font-size:1rem;max-width:38ch;grid-column:2/-1}
 @media(max-width:640px){.safe14{margin-bottom:1.5rem;text-align:left}.docs14 .textlink{white-space:normal;line-height:1.4}}
+
+/* Version 15. The office photograph has its own space at every width. */
+@media(min-width:861px){
+ #about>.aboutwall.split6{display:grid;grid-template-columns:42% 58%;align-items:stretch;padding:0;gap:0;min-height:0}
+ #about>.aboutwall.split6>div{display:flex;flex-direction:column;justify-content:center;width:100%;min-width:0;padding:clamp(2rem,3vw,4rem) clamp(2rem,4vw,5rem) clamp(2rem,3vw,4rem) max(6vw,calc((100vw - 1280px)/2));margin:0}
+ #about>.aboutwall.split6>img{position:static;inset:auto;z-index:auto;grid-column:2;grid-row:1;order:initial;display:block;width:100%;height:100%;aspect-ratio:1.52;max-height:none;min-height:0;object-fit:cover;object-position:left 42%}
+ #about>.aboutwall.split6 h1{max-width:15ch;margin:0;font-size:clamp(2.05rem,3.18vw,3.25rem);line-height:1.09;letter-spacing:-.039em}
+ #about>.aboutwall.split6 .btn{margin-top:1.35rem}
+ #about>.aboutwall.split6 p{max-width:41ch}
+}
+#about>.aboutwall:before,#about>.aboutwall:after{display:none}
+#about .feature .duo>.reel13{order:-1;align-self:center;aspect-ratio:1.48}
+@media(max-width:860px){
+ #about>.aboutwall.split6{display:flex;flex-direction:column;min-height:0;gap:0;padding:0}
+ #about>.aboutwall.split6>img{order:-1;position:static;display:block;width:100%;height:auto;aspect-ratio:1.55;max-height:none;object-fit:cover;object-position:left 41%;z-index:0}
+ #about>.aboutwall.split6>div{width:100%;min-height:0;margin:0;padding:1.5rem max(16px,var(--gutter)) 1.8rem}
+ #about>.aboutwall.split6 h1{margin:0;font-size:clamp(1.65rem,6.6vw,2.12rem);line-height:1.13}
+ #about .feature .duo{grid-template-columns:1fr}
+}
+@media(max-width:800px){
+ #about>.feature .duo{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:0}
+ #about>.feature .duo>.reel13{order:-1;aspect-ratio:var(--landscape);border-radius:0;width:100%;margin:0}
+ #about>.feature .duo>div{padding:1.4rem max(16px,var(--gutter)) 0}
+ #about>.feature{padding-top:0}
+}
+
+/* The report address and payment guidance appear together, once. */
+body[data-route]:not([data-route="payment-warning"]) #payment-warning,
+body[data-route]:not([data-route="careers"]) #careers .hire{display:none}
+#careers .guide12{padding-block:clamp(1.65rem,3.4vw,3.1rem) 1.4rem}
+body[data-route="payment-warning"] #careers .guide12{padding-bottom:1.4rem}
+#careers .guide12 h1{font-size:clamp(1.65rem,3.05vw,2.65rem);line-height:1.13;letter-spacing:-.034em}
+#careers .guide12 a{font-size:.95rem}
+#payment-warning{display:grid;grid-template-columns:minmax(0,1.07fr) minmax(0,1fr);gap:clamp(2rem,6vw,6rem);align-items:start;padding-bottom:var(--section-gap)}
+#payment-warning .payment15{background:#f1f5f8;border-left:3px solid #235b88;padding:clamp(1.08rem,2.4vw,2rem)}
+#payment-warning :is(p,details p){margin:0;font:400 1rem/1.52 Arial,Helvetica,sans-serif;color:#233b50;overflow-wrap:anywhere}
+#payment-warning .payment15 p+p{margin-top:.82em}
+#payment-warning .payment15 a{color:#004a91;font-weight:700;text-decoration:underline;text-underline-offset:.18em}
+#payment-warning .offer15 h2{font-size:clamp(1.25rem,1.75vw,1.55rem);line-height:1.24;margin:0 0 .8rem;letter-spacing:-.02em}
+#payment-warning .offer15 summary{font-size:1.03rem;line-height:1.39;padding-top:.96rem;padding-bottom:.96rem}
+#payment-warning .offer15 details p{padding-bottom:1rem}
+#payment-warning .offer15>.textlink{margin-top:1.3rem;font-size:.96rem}
+@media(max-width:850px){
+ #payment-warning{grid-template-columns:minmax(0,1fr);gap:1.65rem}
+ #careers .guide12,body[data-route=payment-warning] #careers .guide12{padding:1.45rem 0 1.05rem}
+ #careers .guide12 h1{font-size:1.65rem;margin:.48rem 0 0}
+ #careers .guide12,#payment-warning{width:var(--measure)}
+ #payment-warning .payment15{padding:.96rem .95rem}
+ #payment-warning .offer15 summary{font-size:1rem}
+ #payment-warning .payment15 a{font-size:.945rem}
+}
+@media(max-width:600px){
+ #policies .policy6 h1,#candidate-privacy .policy6 h1{font-size:1.72rem;letter-spacing:-.03em}
+ #policies6 h2,.docs14 h2,#privacy6 h2,#careers .hire h2{font-size:1.25rem;line-height:1.25}
+ #policies .policy6 details summary{font-size:1.04rem;padding-block:1rem}
+ #policies .policy6 .opening{font-size:1rem}
+ #careers :is(.guide12,#payment-warning){width:calc(100% - 32px)}
+ #careers .find12 h1,#vacancies .find12 h1{font-size:clamp(1.68rem,7.5vw,2rem)}
+}
+
+/* In-page photo controls stay separate from the captions. */
+.reel13 .reelPhoto img.outgoing15{position:absolute;inset:0;pointer-events:none}
+.reel13 .reelPhoto>svg,.reel13 .reelBar{z-index:2}
+.reel13 .reelPlay15{display:grid;place-items:center;position:absolute;top:1rem;left:1rem;width:44px;height:44px;padding:0;z-index:2;border:1px solid #ffffffba;color:white;background:#071e36bd;border-radius:50%}
+.reel13 .reelPlay15:is(:hover,:focus-visible){color:var(--navy);background:white}
+.reel13 .reelPlay15 svg,#home #playStories15 svg{width:1.16rem;height:1.16rem;fill:currentColor;stroke:none}
+#home #site-stories .storyHead12>div{flex:none;gap:.5rem}
+#home #site-stories .storyHead12{gap:.65rem}
+@media(max-width:760px){
+ .reel13 .reelPlay15{top:.9rem;left:.9rem}
+ #home #site-stories .storyHead12 h2{font-size:clamp(1.15rem,5.4vw,1.46rem);text-wrap:balance}
+ #home #site-stories .storyHead12>div{gap:.35rem}
+}
+@media(max-width:370px){
+ #payment-warning .payment15 a{font-size:.90rem;letter-spacing:-.012em}
+}

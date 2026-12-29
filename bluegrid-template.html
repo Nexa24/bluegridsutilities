@@ -105,10 +105,10 @@
    <div class="choose13"><span aria-hidden="true"></span><select aria-label="Choose a service" aria-controls="stage12" id="service13"></select><svg aria-hidden="true"><use href="#highlight"/></svg></div>
  </section>
  <div id="stage12" role="tabpanel" tabindex="0"></div>
- <section class="work11" id="site-stories" aria-label="Field stories">
+ <section class="work11" id="site-stories" aria-label="Field stories" aria-roledescription="carousel">
   <div class="wrap">
    <div class="storyHead12"><h2>Stories from site</h2>
-     <div><button type="button" id="prev12" aria-label="Previous story"><svg aria-hidden="true"><use href="#ahead"/></svg></button><button type="button" id="next12" aria-label="Next story"><svg aria-hidden="true"><use href="#ahead"/></svg></button></div>
+     <div><button type="button" id="playStories15" aria-label="Pause site stories"></button><button type="button" id="prev12" aria-label="Previous story"><svg aria-hidden="true"><use href="#ahead"/></svg></button><button type="button" id="next12" aria-label="Next story"><svg aria-hidden="true"><use href="#ahead"/></svg></button></div>
    </div>
    <div class="stories11" id="stories12">
     <article><button class="zoom-tile" data-field="chamber-connection"><img src="/img/chamber-connection-sm.webp" alt="A chamber and blue supply pipe beside the wall" loading="lazy"></button>
@@ -191,8 +191,11 @@
  <section class="block wrap home-articles"><div class="linehead"><h2>Inside Bluegrid</h2><a class="forward" href="#insights">All insights <svg aria-hidden="true"><use href="#ahead"/></svg></a></div><div class="reads" id="home-reads"></div></section>
 </div>
 <div data-view="about" id="about" hidden>
-<section class="split6 aboutwall"><div><p class="eyeline">Our company</p><h1>About Bluegrid Utilities</h1><p>Our work starts at the boundary between a home and the public water network. It takes a whole team to leave that connection working and the pavement safe.</p><a class="btn sun" href="#team">Meet the team</a></div><img src="/img/office-team.webp" loading="lazy" alt="A meeting at the Bluegrid Utilities office"></section>
- <section class="feature"><div class="wrap duo"><div><p class="kicker">Our business</p><h2>From the office to the footway</h2><p>Bluegrid Utilities is the trading name of Bluegrid Technology Ltd. Our office is in Hemel Hempstead and our field teams work in Coventry and the surrounding area.</p><p>Principal contractors bring us installation programmes and individual work orders. We agree who will arrange access, what the crew is authorised to do and the evidence the contractor needs before accepting each job.</p><a class="textlink" href="#team">Meet the people responsible</a></div><div class="picture"><img src="/img/office-workspace.webp" alt="The Bluegrid Utilities office workspace" loading="lazy"></div></div></section>
+<section class="split6 aboutwall"><div><h1>About Bluegrid Utilities</h1><p>We install water meters and repair the footways we work on, with crews in the Midlands and an office in Hemel Hempstead.</p><a class="btn sun" href="#team">Meet the team</a></div><img src="/img/office-team.webp" srcset="/img/office-team-sm.webp 760w, /img/office-team.webp 1740w" sizes="(max-width:860px) 100vw, 58vw" loading="lazy" alt="The project team around a table in the Bluegrid office"></section>
+ <section class="feature"><div class="wrap duo">
+  <div><h2>From the office to the footway</h2><p>Before a crew sets out, our coordinators check the address, access arrangements and the work agreed with the contractor.</p><p>On site, the crew protects the pedestrian route, fits the meter and repairs the surface. The office then checks the photographs and meter number against the original work order.</p><a class="textlink" href="#footway">Follow a meter installation</a></div>
+  <figure class="reel13" data-reel="journey" role="group" aria-roledescription="carousel" aria-label="From planning to the finished footway"></figure>
+ </div></section>
 <section class="history8"><div class="wrap">
 <div><p class="eyeline">Our story</p><h2>Building Bluegrid</h2><p>For a resident, the job ends when the path is open again. For our office, it ends when the contractor can match the new meter to the right property. We built our team around both parts of that job.</p>
 <a href="#operations" class="forward">How we organise the work <svg aria-hidden="true"><use href="#ahead"/></svg></a></div>
@@ -329,7 +332,7 @@
      <div data-job-search="careers"></div>
     </div>
  </section>
- <section class="jobs12"><div class="wrap"><p class="safe14"><svg aria-hidden="true"><use href="#shield"/></svg><span>We never charge for recruitment or sponsorship. <a href="#payment-warning">Report a payment request</a></span></p><div data-job-results="careers"></div>
+ <section class="jobs12"><div class="wrap"><p class="safe14"><svg aria-hidden="true"><use href="#shield"/></svg><span>We never charge for a job or sponsorship. <a href="#payment-warning">Report a request for money</a></span></p><div data-job-results="careers"></div>
   <div class="jobLinks12"><a class="textlink" href="#process">How we recruit <svg aria-hidden="true"><use href="#ahead"/></svg></a><a class="textlink" href="#candidate-privacy">Candidate privacy notice <svg aria-hidden="true"><use href="#ahead"/></svg></a></div>
  </div></section>
 
@@ -360,28 +363,20 @@
  <div class="picture"><img loading="lazy" src="/img/practical-training.webp" alt="Team practising excavation in a training centre"></div>
  <div><p class="kicker">Training and induction</p><h2>Before your first day</h2><p>Wait for written confirmation of your start date, meeting point and who to report to. Check which documents or cards to bring and who will arrange any training before you book it.</p><p>On site, your supervisor takes you through the work order, protective equipment, risks and tasks you’re authorised to carry out. In the office, you’ll learn which records you can access and how to report a change to a crew’s schedule.</p></div>
 </section>
-<div id="payment-warning">
-<aside class="bgu-pay-notice" lang="en-GB" aria-label="Recruitment payment warning">
-  <div class="bgu-pay-box">
-    <div class="bgu-pay-main">
-      <p class="bgu-pay-label">
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
-          <path d="M12 2 21 5.5v6C21 16.6 16.9 20 12 22c-4.9-2-9-5.4-9-10.5v-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="#ffedc2"/>
-          <path d="M12 7v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          <circle cx="12" cy="15.7" r="1.25" fill="currentColor"/>
-        </svg>
-        Recruitment payment warning
-      </p>
-      <h2 class="bgu-pay-heading">Do not pay anyone for a job or sponsorship</h2>
-      <p class="bgu-pay-copy">Bluegrid Utilities does not charge applicants for interviews, job offers, work placements or Certificates of Sponsorship (CoS). No one is authorised to collect these fees on our behalf.</p>
-    </div>
-    <div class="bgu-pay-contact">
-      <p class="bgu-pay-copy"><strong>Asked for money?</strong> Keep the messages and report the request privately to <a class="bgu-pay-email" href="mailto:recruitment@bluegridutilities.com?subject=Recruitment%20payment%20concern">recruitment@bluegridutilities.com</a></p>
-      <p class="bgu-pay-copy"><strong>Already paid?</strong> Contact your bank or payment provider immediately.</p>
-    </div>
-  </div>
-</aside></div>
- <section class="wrap hire"><div><h2>Recruitment questions</h2><p>For questions about a role or a message you’ve received, contact <a class="textlink" href="mailto:recruitment@bluegridutilities.com">recruitment@bluegridutilities.com</a>.</p></div><div><details><summary>Has my application gone through?</summary><p>For a direct submission, keep the reference shown on the confirmation screen. If you prepared a pack instead, attach the PDF and any CV to your email and press Send. A download alone does not reach HR. If you are unsure, email recruitment with your reference before trying again.</p></details><details><summary>Which cards should I include?</summary><p>For water meter installation, list any current Street Works, National Water Hygiene or SHEA Water cards and their expiry dates. Ask recruitment which courses you need and who arranges them before booking.</p></details><details><summary>How do I ask for an adjustment?</summary><p>Tell recruitment which part of the application, interview or assessment you’d like help with and the adjustment that would work for you. You can start with a brief email.</p></details><details><summary>What if I need sponsorship?</summary><p>Ask recruitment about the vacancy before relying on sponsorship. It depends on the role, the applicant’s eligibility and the company’s authorisation at the time. We check the right to work separately. No one can guarantee sponsorship in exchange for money.</p></details><details><summary>How can I check a job offer?</summary><p>Email <a href="mailto:recruitment@bluegridutilities.com">recruitment@bluegridutilities.com</a> with the role title and a brief description of the message you received. Do not send payment or bank details.</p></details><details><summary>What happens after I apply?</summary><p>Our team reviews applications against the role requirements. Shortlisted applicants may be invited to an interview or practical assessment. We confirm any offer in writing and check eligibility before work starts.</p></details><details><summary>What should I send?</summary><p>Use only the information requested on an open application form. Keep passports, bank details and other sensitive documents out of general enquiries.</p><a class="textlink" href="#candidate-privacy">Candidate privacy notice</a></details></div></section>
+<section id="payment-warning" class="wrap" aria-label="Reporting a payment request">
+ <div class="payment15">
+  <p><strong>Bluegrid never charges</strong> for interviews, job offers, placements or Certificates of Sponsorship. No one may collect these fees on our behalf.</p>
+  <p>If someone asks for money, keep the message and email <a href="mailto:recruitment@bluegridutilities.com?subject=Recruitment%20payment%20concern">recruitment@bluegridutilities.com</a>.</p>
+  <p><strong>Already paid?</strong> Contact your bank or payment provider immediately.</p>
+ </div>
+ <div class="offer15">
+  <h2>Checking an offer</h2>
+  <details><summary>How do I know an offer is genuine?</summary><p>Contact our recruitment team using the address above. Include the job title, the sender’s name and a brief description. Leave out bank details and identity documents.</p></details>
+  <details><summary>Can anyone guarantee sponsorship?</summary><p>No. Sponsorship depends on the role, your eligibility and the company’s authorisation. We check the right to work separately.</p></details>
+  <a class="textlink" href="#careers">Back to careers</a>
+ </div>
+</section>
+ <section class="wrap hire"><div><h2>Recruitment questions</h2><p><a class="textlink" href="mailto:recruitment@bluegridutilities.com">Email the recruitment team</a></p></div><div><details><summary>Has my application gone through?</summary><p>For a direct submission, keep the reference shown on the confirmation screen. If you prepared a pack instead, attach the PDF and any CV to your email and press Send. A download alone does not reach HR. If you are unsure, email recruitment with your reference before trying again.</p></details><details><summary>Which cards should I include?</summary><p>For water meter installation, list any current Street Works, National Water Hygiene or SHEA Water cards and their expiry dates. Ask recruitment which courses you need and who arranges them before booking.</p></details><details><summary>How do I ask for an adjustment?</summary><p>Tell recruitment which part of the application, interview or assessment you’d like help with and the adjustment that would work for you. You can start with a brief email.</p></details><details><summary>How do I check an offer or ask about sponsorship?</summary><p>Read our <a href="#payment-warning">recruitment safety guidance</a> and contact recruitment about the specific vacancy.</p></details><details><summary>What happens after I apply?</summary><p>Our team reviews applications against the role requirements. Shortlisted applicants may be invited to an interview or practical assessment. We confirm any offer in writing and check eligibility before work starts.</p></details><details><summary>What should I send?</summary><p>Use only the information requested on an open application form. Keep passports, bank details and other sensitive documents out of general enquiries.</p><a class="textlink" href="#candidate-privacy">Candidate privacy notice</a></details></div></section>
 </div>
 <div data-view="vacancies" id="vacancies" hidden>
  <section class="find12">
@@ -392,7 +387,7 @@
      <div data-job-search="vacancies"></div>
     </div>
  </section>
- <section class="jobs12"><div class="wrap"><p class="safe14"><svg aria-hidden="true"><use href="#shield"/></svg><span>We never charge for recruitment or sponsorship. <a href="#payment-warning">Report a payment request</a></span></p><div data-job-results="vacancies"></div>
+ <section class="jobs12"><div class="wrap"><p class="safe14"><svg aria-hidden="true"><use href="#shield"/></svg><span>We never charge for a job or sponsorship. <a href="#payment-warning">Report a request for money</a></span></p><div data-job-results="vacancies"></div>
   <div class="jobLinks12"><a class="textlink" href="#process">How we recruit <svg aria-hidden="true"><use href="#ahead"/></svg></a><a class="textlink" href="#candidate-privacy">Candidate privacy notice <svg aria-hidden="true"><use href="#ahead"/></svg></a></div>
  </div></section>
 
@@ -428,10 +423,10 @@
 </div>
 <div data-view="insights" id="insights" hidden><section class="wrap block"><p class="eyeline">News &amp; insights</p><h1>Inside Bluegrid</h1><p class="opening">Practical guides from the field and the office for residents, contractors and people joining the team.</p><div class="reads" id="stories"></div></section></div>
 <div data-view="article" id="article" hidden></div>
-<div data-view="policies" id="policies" hidden><section class="wrap block policy6"><p class="eyeline">Company information</p><h1>Policies and statements</h1><p class="opening">Read our policy summaries and privacy notices here. If you need a current policy, choose a subject below and email your request.</p><div class="docs14"><h2>Contractor documents</h2><p>For an onboarding pack or pre-qualification evidence, tell us the project, the documents you need and any deadline. We check what we can share before sending a copy or extract.</p><a class="textlink" href="mailto:enquiries@bluegridutilities.com?subject=Contractor%20documents&amp;body=Please%20provide%20the%20following%20documents%3A%0A%0AProject%3A%0ADeadline%3A%0A">Request contractor documents <svg aria-hidden="true"><use href="#ahead"/></svg></a></div><p class="docHelp14">You can also email <a href="mailto:enquiries@bluegridutilities.com">enquiries@bluegridutilities.com</a> or call <a href="tel:+442034880934">020 3488 0934</a>.</p><div id="policies6"><!-- policies --><!-- end policies --></div></section></div>
+<div data-view="policies" id="policies" hidden><section class="wrap block policy6"><h1>Policies and statements</h1><p class="opening">Choose a policy to read its summary or request a copy.</p><div class="docs14"><h2>Contractor documents</h2><p>For an onboarding pack or pre-qualification evidence, tell us the project, the documents you need and any deadline. We check what we can share before sending a copy or extract.</p><a class="textlink" href="mailto:enquiries@bluegridutilities.com?subject=Contractor%20documents&amp;body=Please%20provide%20the%20following%20documents%3A%0A%0AProject%3A%0ADeadline%3A%0A">Request contractor documents <svg aria-hidden="true"><use href="#ahead"/></svg></a></div><p class="docHelp14">You can also email <a href="mailto:enquiries@bluegridutilities.com">enquiries@bluegridutilities.com</a> or call <a href="tel:+442034880934">020 3488 0934</a>.</p><div id="policies6"><!-- policies --><!-- end policies --></div></section></div>
 <div data-view="candidate-privacy" id="candidate-privacy" hidden><section class="wrap block policy6"><p class="eyeline">Recruitment</p><h1>Candidate privacy notice</h1><div id="privacy6"><!-- candidate --><!-- end candidate --></div><a href="#vacancies" class="btn">View vacancies</a></section></div>
 </main>
-<footer class="foot12" data-version="14">
+<footer class="foot12" data-version="15">
  <div class="wrap">
   <div class="mark12"><a class="logo" href="#home" aria-label="Bluegrid Utilities homepage"><img loading="lazy" src="/img/logo.webp" srcset="/img/logo.webp 520w, /img/logo.png 1672w" sizes="(max-width:600px) 160px, 210px" alt="Bluegrid Utilities"></a>
     <p>Below ground, above it.</p> <div class="social12">
