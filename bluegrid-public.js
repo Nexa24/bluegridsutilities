@@ -274,6 +274,7 @@ function photosFor(keys){
  return keys.map(file=>sortedTiles.find(t=>sourceOf(t)==='/img/'+file+'.webp'))
 }
 const reels={
+ journey:['office-workspace','field/street-setup','field/meter-fitting','field/laying-asphalt','field/finished-covers'],
  supervisors:['Bluegrid-Field-Street-Crew','field/street-setup','field/pavement-crew','field/chamber-check','field/new-surface'],
  crew:['field/street-team','field/opening','field/meter-fitting','field/laying-asphalt','field/clean-up'],
  office:['office-team','office-workspace','briefing'],
@@ -288,31 +289,103 @@ function sourceSetFor(tile,file){
  return thumb===sourceOf(tile)?'':thumb+' '+small+'w, '+sourceOf(tile)+' '+large+'w'
 }
 const framing={'field/street-team':19,'field/street-setup':19,'field/pavement-crew':26,'field/chamber-check':48,'field/new-surface':39,'field/opening':40,'field/meter-fitting':35,'field/clean-up':6}
+// Only run a photo sequence while it is actually being viewed. Manual input
+// always takes priority, and reduced-motion visitors can start it on request.
+const motion15=matchMedia('(prefers-reduced-motion: reduce)')
+const sequences15=new Set()
+function visibleSequence(area,button,name,next,delay=6200,label){
+ let enabled=!motion15.matches&&!navigator.connection?.saveData
+ let visible=false,scheduled=0
+ const sync=()=>{
+  clearTimeout(scheduled)
+  if(!area.isConnected){observer?.disconnect();sequences15.delete(control);return}
+  if(enabled&&visible&&!document.hidden&&!document.querySelector('dialog[open]')){
+   scheduled=setTimeout(()=>{if(area.isConnected&&area.getClientRects().length)next();sync()},delay)
+  }
+ }
+ const set=value=>{
+  enabled=value
+  const action=(enabled?'Pause ':'Play ')+name
+  button.setAttribute('aria-label',action)
+  button.title=action
+  button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor" stroke="none">'+
+   (enabled?'<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>':'<path d="M6 3v18l15-9z"/>')+'</svg>'
+  if(label)label.setAttribute('aria-live',enabled?'off':'polite')
+  sync()
+ }
+ const stop=()=>{if(enabled)set(false)}
+ const control={stop,sync}
+ const observer='IntersectionObserver' in window?new IntersectionObserver(entries=>{
+  const item=entries[entries.length-1]
+  visible=item.isIntersecting&&(item.intersectionRatio>=.38||item.intersectionRect.height>innerHeight*.65)
+  sync()
+ },{threshold:[0,.15,.25,.38,.5,.75,1]}):null
+ sequences15.add(control)
+ if(observer)observer.observe(area)
+ else {visible=true;enabled=false}
+ button.onclick=()=>set(!enabled)
+ area.addEventListener('focusin',event=>{
+  if(event.target!==button)stop()
+ })
+ set(enabled)
+ return control
+}
+function syncSequences15(){sequences15.forEach(item=>item.sync())}
+document.addEventListener('visibilitychange',syncSequences15)
+motion15.addEventListener('change',()=>{if(motion15.matches)sequences15.forEach(item=>item.stop())})
+new MutationObserver(syncSequences15).observe(document.body,{subtree:true,attributes:true,attributeFilter:['open']})
+
 function initReel(area){
  const keys=reels[area.dataset.reel],tiles=photosFor(keys)
  area.innerHTML='<button type="button" class="reelPhoto" aria-haspopup="dialog"><img alt="" loading="lazy">'+svg('expand')+'</button>'+
-  '<div class="reelBar"><span aria-live="polite" aria-atomic="true"></span><button type="button" aria-label="Previous photograph">'+svg('ahead')+'</button><button type="button" aria-label="Next photograph">'+svg('ahead')+'</button></div>'
- const [zoom,prev,next]=area.querySelectorAll('button'),picture=zoom.querySelector('img')
- let index=0
- function show(n){
+  '<button type="button" class="reelPlay15" aria-label="Pause photographs"></button><div class="reelBar"><span aria-live="off" aria-atomic="true"></span><button type="button" aria-label="Previous photograph">'+svg('ahead')+'</button><button type="button" aria-label="Next photograph">'+svg('ahead')+'</button></div>'
+ const [zoom,play,prev,next]=area.querySelectorAll('button'),label=area.querySelector('span')
+ let index=0,request=0,shown=0
+ function show(n,first=false){
   index=(n+tiles.length)%tiles.length
-  const tile=tiles[index],label=tile.textContent.trim()
-  picture.sizes=area.dataset.reel==='partners'?'(max-width:760px) 100vw, 90vw':'(max-width:760px) 100vw, 54vw'
-  picture.srcset=sourceSetFor(tile,keys[index])
-  picture.src=sourceOf(tile)
-  picture.alt=tile.querySelector('img').alt
-  picture.style.objectPosition='50% '+(framing[keys[index]]??43)+'%'
-  area.querySelector('span').textContent=(index+1)+' / '+tiles.length+'  ·  '+label
-  zoom.setAttribute('aria-label','Enlarge photograph · '+label)
+  const id=++request,position=index,tile=tiles[position],key=keys[position]
+  const pic=first?zoom.querySelector('img'):new Image()
+  const draw=()=>{
+   if(id!==request||!area.isConnected)return
+   shown=position
+   const text=tile.textContent.trim()
+   const before=zoom.querySelector('img')
+   if(before!==pic){
+    zoom.querySelectorAll('.outgoing15').forEach(node=>node.remove())
+    const prior=zoom.querySelector('img')
+    prior.before(pic)
+    if(!motion15.matches&&prior.naturalWidth&&prior.animate){
+     prior.setAttribute('aria-hidden','true')
+     prior.className='outgoing15'
+     const fade=prior.animate([{opacity:1},{opacity:0}],{duration:660,easing:'ease-in-out',fill:'forwards'})
+     fade.onfinish=fade.oncancel=()=>prior.remove()
+    }else prior.remove()
+   }
+   label.textContent=(position+1)+' / '+tiles.length+'  ·  '+text
+   zoom.setAttribute('aria-label','Enlarge photograph · '+text)
+  }
+  if(!first){
+   pic.onload=draw
+   pic.onerror=()=>{if(id===request)index=shown}
+  }
+  pic.alt=tile.querySelector('img').alt
+  pic.style.objectPosition='50% '+(framing[key]??(key==='office-team'?40:43))+'%'
+  if(key==='office-team')pic.style.objectPosition='left 40%'
+  pic.sizes=area.dataset.reel==='partners'?'(max-width:760px) 100vw, 90vw':'(max-width:860px) 100vw, 54vw'
+  pic.srcset=sourceSetFor(tile,key)
+  pic.src=sourceOf(tile)
+  if(first)draw()
  }
- prev.onclick=()=>show(index-1)
- next.onclick=()=>show(index+1)
- zoom.onclick=()=>openPhotos(tiles,tiles[index])
- swipePhotos(zoom,step=>show(index+step))
+ const control=visibleSequence(area,play,'photographs',()=>show(index+1),6200,label)
+ function step(delta){control.stop();show(index+delta)}
+ prev.onclick=()=>step(-1)
+ next.onclick=()=>step(1)
+ zoom.onclick=()=>{control.stop();openPhotos(tiles,tiles[shown])}
+ swipePhotos(zoom,step)
  area.onkeydown=e=>{
-  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();show(index+(e.key==='ArrowRight'?1:-1))}
+  if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();step(e.key==='ArrowRight'?1:-1)}
  }
- show(0)
+ show(0,true)
 }
 all('[data-reel]').forEach(initReel)
 $('#start-show').onclick=()=>openPhotos(filtered,filtered[0],true)
@@ -529,8 +602,14 @@ function storyStep(dir){
  const [first,second]=strip12.children
  strip12.scrollBy({left:dir*(second.offsetLeft-first.offsetLeft),behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'instant':'smooth'})
 }
-$('#prev12').onclick=()=>storyStep(-1)
-$('#next12').onclick=()=>storyStep(1)
+const storiesMotion=visibleSequence($('#site-stories'),$('#playStories15'),'site stories',()=>{
+ if(strip12.scrollWidth-strip12.scrollLeft-strip12.clientWidth<3)strip12.scrollTo({left:0,behavior:'smooth'})
+ else storyStep(1)
+},8000)
+strip12.addEventListener('pointerdown',storiesMotion.stop,{passive:true})
+strip12.addEventListener('wheel',e=>{if(Math.abs(e.deltaX)>Math.abs(e.deltaY))storiesMotion.stop()},{passive:true})
+$('#prev12').onclick=()=>{storiesMotion.stop();storyStep(-1)}
+$('#next12').onclick=()=>{storiesMotion.stop();storyStep(1)}
 strip12.addEventListener('scroll',storyButtons,{passive:true})
 new ResizeObserver(storyButtons).observe(strip12)
 storyButtons()
@@ -800,10 +879,10 @@ all('.loc-region').forEach(dot=>dot.onclick=()=>{region.value=dot.dataset.locati
 $('#area-contact').addEventListener('click',()=>{$('#project-region').value=region.value})
 const pages=[
  ['operations','Our operations','vehicles mobilisation field support readiness management'],
- ['footway','A meter installation in photos','footway case study asphalt excavation works on site'],['fleet','Fleet and equipment','vans tools checks'],['policies','Policies & statements','supplier compliance accessibility legal terms'],['candidate-privacy','Candidate privacy','information applicants recruitment'],
+ ['footway','A meter installation in photos','footway case study asphalt excavation works on site'],['fleet','Fleet and equipment','vans tools checks'],['policies','Policies & statements','supplier compliance accessibility legal terms'],['candidate-privacy','Candidate privacy notice','information applicant applicants recruitment rights retention privacy'],
  ['insights','Inside Bluegrid','news articles guides'],
  ...stories.map(row=>['insights/'+row[0],row[2],row[1]+' '+row[5]]),
- ...policyList.map((p,i)=>['policies/'+policyKeys[i],p.title,p.summary]),
+ ...policyList.map((p,i)=>['policies/'+policyKeys[i],p.title,p.summary]).filter(([key])=>key!=='policies/candidate'),
  ['home','Home','Bluegrid utilities'],['about','About us','Office company location areas Coventry Hemel Hempstead'],['services','Our services','contracts water works'],
  ['work','Our work','Site photos gallery residents footways access projects'],['gallery','Field gallery','Pictures of meter installation, crews and reinstatement'],['team','Meet the team','people staff director'],['careers','Careers','work employment jobs'],['vacancies','Current vacancies','roles recruitment work jobs'],
  ['process','How we recruit','employment interview apply hiring process'],['safety','Safety and quality','stop work pedestrian controls risk'],['sustainability','Sustainability','waste environment noise drainage'],['contact','Contact us','enquiries office telephone map email address contact project'],['payment-warning','Recruitment safety','scam payment sponsorship'],
@@ -985,6 +1064,7 @@ function route(){
   el.animate([{opacity:.4,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:265,easing:'ease-out'})
  }
  window.bluegridAnimated=true
+ syncSequences15()
  compactCookies()
 }
 $('.skip').onclick=e=>{e.preventDefault();$('#content').focus({preventScroll:true});$('#content').scrollIntoView()}
@@ -1020,12 +1100,32 @@ function checkDeadline(){
 window.addEventListener('pageshow',checkDeadline)
 document.addEventListener('visibilitychange',checkDeadline)
 if(activeAtLastCheck)setInterval(checkDeadline,60000)
-if('IntersectionObserver'in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
- const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries)if(entry.isIntersecting){
-   if(entry.boundingClientRect.top>innerHeight*.58)entry.target.classList.add('arrive')
-   observer.unobserve(entry.target)
+// Reveal each new photograph once, only as it enters from below.
+// The images are fully visible without JavaScript or if motion is disabled.
+if('IntersectionObserver' in window){
+ const seen=new WeakSet()
+ const reveal=new IntersectionObserver(entries=>{
+  let batch=0
+  for(const entry of entries){
+   if(!entry.isIntersecting)continue
+   const el=entry.target
+   reveal.unobserve(el)
+   if(motion15.matches||!el.animate||entry.boundingClientRect.top<innerHeight*.22)continue
+   const tile=el.closest('.photo-strip,.stories11,.reads')
+   const pair=el.closest('.catalogue-link,.life12>div,.supervisors,.duo')
+   const shift=pair&&innerWidth>900?(entry.boundingClientRect.left>innerWidth*.45?14:-14):0
+   const initial={opacity:.32,transform:'translate('+shift+'px,'+(tile?16:9)+'px)'}
+   el.animate([initial,{opacity:1,transform:'translate(0,0)'}],{duration:670,delay:tile?Math.min(3,batch++)*80:0,easing:'cubic-bezier(.21,.64,.28,1)',fill:'backwards'})
   }
- },{rootMargin:'0px 0px -2% 0px'})
- all('.linehead,.featurecopy,.crewtext,.ld-groups>section,.ld-join .wrap,.recruit6 .wrap,.zoom-tile,.manager,.crew-art,.catalogue-link figure,.story-photo,.workpair>img').forEach(el=>observer.observe(el))
+ },{rootMargin:'0px 0px -5% 0px',threshold:.09})
+ const groups='.reel13,.photo-strip button,.stories11 article,.catalogue-link figure,.story-photo,.workpair>img,.picture,.manager,.reads img,.technical7 img,.standard-body aside img,.leadership img,.crew12>img,#stage12>img,#office>img,.article6 img'
+ function observe(root){
+  for(const el of root.querySelectorAll(groups))if(!seen.has(el)){seen.add(el);reveal.observe(el)}
+ }
+ observe(document)
+ new MutationObserver(changes=>{
+  for(const change of changes)if(change.addedNodes.length&&change.target.closest?.('main')){
+   observe(change.target)
+  }
+ }).observe($('#content'),{subtree:true,childList:true})
 }
