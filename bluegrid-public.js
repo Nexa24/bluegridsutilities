@@ -454,7 +454,7 @@ const features=[
  {image:'training-yard.webp',alt:'A crew practising pedestrian access and barrier placement in a training yard',html:$('#lead-copy').innerHTML},
 
  {image:'field/pavement-crew.webp',alt:'A crew opening the footway by hand',top:'Our work',title:'On site in<br>the Midlands',body:'Take a closer look at how our crews protect access, fit water meters and repair the pavement.',buttons:[['gallery','Field gallery'],['footway','Follow a job']]},
- {image:'office-team.webp',alt:'Colleagues at the Bluegrid office',top:'Our people',title:'From office<br>to street',body:'Meet the people who schedule visits, organise crews and check each installation.',buttons:[['team','Meet the team'],['careers','Careers']]}
+ {image:'office-team.webp',alt:'Colleagues at the Bluegrid office',top:'Our people',title:'From the office<br>to the street',body:'Meet the people who schedule visits, organise crews and check each installation.',buttons:[['team','Meet the team'],['careers','Careers']]}
 ]
 let current=0
 function featureAt(next){
@@ -529,7 +529,7 @@ const standards=[
  ['Site audits','A supervisor can compare the permit, briefing and photographs with the conditions on the street. Repeated problems need a review of the method as well as a correction at the individual site.'],
  ['Inspection and close-out','The supervisor compares the job record with the photographs and site checks. A defect stays open with an owner and a required action until the correction has been checked. A return visit remains visible in the report.']],
  note:'A handover can include the work reference, before and after photographs, serial numbers, inspection results and a list of outstanding actions.'},
- {id:'environment',short:'Public and environmental protection',title:'Protecting residents and the environment',photo:'residential-work-area.webp',intro:'Footways are entrances to people’s homes. Before the crew starts, we consider who uses the street, how they will pass and where materials will go.',
+ {id:'environment',short:'Public and environmental protection',title:'Protecting residents and the environment',photo:'residential-work-area.webp',intro:'People rely on footways to reach their homes. Before the crew starts, we consider who uses the street, how they will pass and where materials will go.',
  parts:[['Access and neighbours','We check entrances, bus stops, crossings and routes for wheelchairs and pushchairs. The crew explains changes to access and keeps signs and barriers in place while the work area needs protection.'],
  ['Drainage, waste and spills','The crew identifies drains and nearby watercourses, keeps spoil out of them and separates waste for the agreed disposal route. A spill triggers the site response plan and prompt reporting to the supervisor.'],
  ['Noise and disruption','The team plans noisy activities around local restrictions, uses the specified dust controls and avoids unnecessary engine idling. Before leaving, the crew checks the area for debris and any remaining public hazard.']],
@@ -758,8 +758,8 @@ function roleView(r){
  const jobInfo=[['Job reference',r.code],['Team',r.team],['Location',r.location],['Working arrangements',r.pattern],['Closing date',when]].filter(row=>row[1])
  $('#role').innerHTML='<div class="wrap crumbs">'+link('careers','Careers')+'<span>/</span>'+link('vacancies','Current vacancies')+'<span>/</span>'+r.code+'</div>'+
  '<article class="wrap job-page"><div class="job-body"><p class="kicker">'+r.team+'</p><h1>'+r.title+'</h1><p class="opening">'+r.summary+'</p>'+
- '<div class="job-mobile"><p><strong>'+r.location+'</strong><br>Applications close on '+when+'</p><a href="#application" class="btn">Apply for this role</a></div>'+
- '<figure class="reel13" data-reel="'+(r.category==='Office'?'office':r.category==='Engineering'?'engineering':'crew')+'" role="group" aria-roledescription="carousel" aria-label="Photographs of the work"></figure><h2>What you’ll do</h2>'+list(r.duties)+'<h2>A typical day</h2><p>'+r.day+'</p><h2>Experience and requirements</h2><p>'+r.include+'</p>'+
+ '<div class="job-mobile"><p><strong>'+r.location+'</strong>'+(r.pattern?'<br>'+r.pattern:'')+'<br>Applications close on '+when+'</p><a href="#application" class="btn">Apply for this role</a></div>'+
+ '<figure class="reel13" data-reel="'+(r.category==='Office'?'office':r.category==='Engineering'?'engineering':'crew')+'" role="group" aria-roledescription="carousel" aria-label="Photographs of the work"></figure><h2>What you’ll do</h2>'+list(r.duties)+'<h2>A typical day</h2><p>'+r.day+'</p><h2>What to include in your application</h2><p>'+r.include+'</p>'+
  '<div class="example"><h3>An example from the job</h3><p>'+r.practise+'</p></div><h2>How to apply</h2><p>Tell us about your experience and when you could start. Read our '+link('candidate-privacy','candidate privacy notice')+' before applying.</p>'+
  '<p>We never charge for interviews, offers, placements or sponsorship. Sponsorship depends on the vacancy, eligibility and company authorisation. A right-to-work check is separate. '+link('payment-warning','Report a payment request')+'</p>'+BluegridForms.application(r.code)+'</div>'+
  '<aside><strong>Vacancy details</strong><dl>'+jobInfo.map(([t,v])=>'<dt>'+t+'</dt><dd>'+v+'</dd>').join('')+

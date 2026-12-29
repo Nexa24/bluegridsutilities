@@ -210,14 +210,14 @@ const BluegridForms=(()=>{
  const check=allowed?fetch(endpoint,{cache:'no-store',mode:'same-origin',redirect:'error',signal:AbortSignal.timeout(5000)})
   .then(async r=>r.status===200&&isJSON(r)&&(await r.json()).ready===true).catch(()=>false):Promise.resolve(false)
  function application(code){
-  return '<form class="enquiry" id="application" tabindex="-1" method="post"><h2>Apply for this role</h2><p class="job-ref">Reference '+code+' · <a class="textlink" href="mailto:recruitment@bluegridutilities.com?subject='+encodeURIComponent('Application '+code)+'">recruitment@bluegridutilities.com</a></p>'+
-   '<p class="delivery-note">Create your application pack here. To apply, send it to recruitment using your email app. Nothing is sent when you create a pack.</p>'+
+  return '<form class="enquiry" id="application" tabindex="-1" method="post"><h2>Apply for this role</h2><p class="job-ref">Reference '+code+'<br><a class="textlink" href="mailto:recruitment@bluegridutilities.com?subject='+encodeURIComponent('Application '+code)+'">recruitment@bluegridutilities.com</a></p>'+
+   '<p class="delivery-note">Create your PDF, then email it with any CV to recruitment. Creating the pack does not send your application.</p>'+
    '<label>Full name<input required name="name" autocomplete="name" minlength="2" maxlength="120"></label>'+
    '<label>Email address<input name="email" type="email" autocomplete="email" required maxlength="254"></label>'+
    '<div class="form-pair"><label>Phone (optional)<input type="tel" autocomplete="tel" maxlength="30" name="phone"></label><label>Town (optional)<input name="town" maxlength="100" autocomplete="address-level2"></label></div>'+
    '<label>Relevant experience<textarea required name="message" rows="6" minlength="10" maxlength="4000" aria-describedby="job-help"></textarea></label>'+
    '<p id="job-help">Include relevant skills and recent work. Omit photos, date of birth, ID documents, bank and medical details from your application and CV.</p>'+
-   '<label>Qualifications and current cards (optional)<textarea name="qualifications" maxlength="600" rows="3" placeholder="List qualifications, training or current cards"></textarea></label>'+
+   '<label>Qualifications and training cards (optional)<textarea name="qualifications" maxlength="600" rows="3" placeholder="List qualifications, courses or training cards"></textarea></label>'+
    '<label>Availability or notice period<input required name="availability" maxlength="160"></label>'+
    '<label class="upload">CV (optional, PDF up to 2 MB)<input type="file" name="cv" accept="application/pdf,.pdf"></label><div class="form-end"></div></form>'
  }
@@ -233,7 +233,7 @@ const BluegridForms=(()=>{
  function bind(form,job){
   const find=s=>form.querySelector(s),policy=job?'candidate-privacy':'policies/web'
   find('.form-end').innerHTML='<label class="guard" aria-hidden="true">Leave this empty<input tabindex="-1" name="website" autocomplete="off"></label>'+
-    '<label class="ack"><input type="checkbox" required name="consent"><span>I have read the <a class="textlink" href="#'+policy+'" target="_blank" rel="noopener">'+(job?'candidate privacy notice':'privacy policy')+'</a>.</span></label>'+
+    '<label class="ack"><input type="checkbox" required name="consent"><span>I have read the <a class="textlink" href="#'+policy+'" target="_blank" rel="noopener">'+(job?'candidate privacy notice':'website privacy notice')+'</a>.</span></label>'+
     '<button class="btn" type="submit">'+(job?'Create application pack':'Prepare email draft')+'</button>'+
     '<p class="send-status" role="status" tabindex="-1"></p><div class="draft" hidden>'+(job?'<div class="pack-actions"><h3>Application pack</h3><p>Download your completed application for your records. To apply, send the PDF and any CV to recruitment@bluegridutilities.com.</p><a class="btn download-pack" download>Download PDF</a><details><summary>Send with Outlook</summary><p>Download the email file and open it in a compatible desktop mail app. It includes the application PDF and any CV you selected. Check the attachments and press Send.</p><a class="textlink download-email" download>Download email with attachments (.eml)</a></details><h3>Send from another email app</h3><p>Open your email app and attach the downloaded PDF and any CV yourself. If the body is blank, use Copy message.</p></div>':'')+'<div class="actions"><a class="btn mail">Open email app</a><button type="button" class="textlink copy">Copy message</button></div><label class="manual" hidden>Copy this message<textarea readonly rows="6"></textarea></label></div>'
   const fields=form.elements,submit=find('[type=submit]'),status=find('.send-status'),draft=find('.draft'),mail=find('.mail')
@@ -301,8 +301,8 @@ const BluegridForms=(()=>{
   function announce(text){status.textContent=text;status.focus({preventScroll:true});status.scrollIntoView({block:'nearest'})}
   function prepare(data,subject,reason){
    const to=(data.topic==='Recruitment'?'recruitment':'enquiries')+'@bluegridutilities.com'
-   message=[subject,'',data.message,'',data.name,data.email,data.phone,data.town,data.company].filter(row=>row!==undefined).join('\r\n')
    if(job)createPack(data,subject,to)
+   else message=[data.message,'',data.name,data.email,data.phone,data.town,data.company].filter(row=>row!==undefined).join('\r\n')
    const url='mailto:'+to+'?subject='+encodeURIComponent(subject),body='&body='+encodeURIComponent(message)
    const long=url.length+body.length>1850
    mail.href=url+(long?'':body)
