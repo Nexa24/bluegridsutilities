@@ -1,66 +1,206 @@
 {
-  "buildCommand": "npm run build --prefix client",
+  "buildCommand": "npm run build --prefix client && node build-bluegrid.cjs",
   "outputDirectory": "client/dist",
   "redirects": [
     {
       "source": "/career",
-      "destination": "/careers",
-      "permanent": true
+      "destination": "/careers/",
+      "permanent": false
     },
     {
-      "source": "/health-safety",
-      "destination": "/safety-quality",
-      "permanent": true
-    },
-    {
-      "source": "/health-safety/:section",
-      "destination": "/safety-quality",
-      "permanent": true
+      "source": "/news",
+      "destination": "/insights/",
+      "permanent": false
     },
     {
       "source": "/about/policies",
-      "destination": "/policies",
-      "permanent": true
-    },
-    {
-      "source": "/careers/water-meter-installation-operative",
-      "destination": "/careers/jobs/water-meter-installation-operative",
-      "permanent": true
+      "destination": "/policies/",
+      "permanent": false
     },
     {
       "source": "/about/leadership",
-      "destination": "/about",
-      "permanent": true
+      "destination": "/company/leadership/",
+      "permanent": false
     },
     {
       "source": "/about/directors",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/about/missions",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/about/visions",
-      "destination": "/about",
-      "permanent": true
-    },
-    {
-      "source": "/about/history",
-      "destination": "/about",
-      "permanent": true
+      "destination": "/company/leadership/",
+      "permanent": false
     },
     {
       "source": "/about/accreditations",
-      "destination": "/safety-quality",
-      "permanent": true
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/about/missions",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/about/visions",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/about/history",
+      "destination": "/about/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/careers/water-meter-installation-operative",
+      "destination": "/careers/jobs/water-meter-installation-operative/",
+      "permanent": false
+    },
+    {
+      "source": "/careers/water-meter-operative-coventry-2027",
+      "destination": "/careers/jobs/water-meter-operative-coventry-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/careers/senior-office-administrator-coventry-2027",
+      "destination": "/careers/jobs/senior-office-administrator-coventry-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/careers/utilities-infrastructure-engineer-water-2027",
+      "destination": "/careers/jobs/utilities-infrastructure-engineer-water-2027/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/policy",
+      "destination": "/policies/health/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/policy",
+      "destination": "/policies/health/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/risk-assessments",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/risk-assessments",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/rams",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/utility-avoidance",
+      "destination": "/services/utility-civils/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/utility-avoidance",
+      "destination": "/services/utility-civils/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/near-miss",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/near-miss",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/incident-management",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/incident-management",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/site-audits",
+      "destination": "/safety-quality/quality-assurance/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/site-audits",
+      "destination": "/safety-quality/quality-assurance/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/daily-briefings",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/daily-briefings",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/ppe",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/ppe",
+      "destination": "/safety-quality/rams/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/training",
+      "destination": "/careers/induction/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/training",
+      "destination": "/careers/induction/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/environmental-protection",
+      "destination": "/safety-quality/environmental-protection/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/quality-assurance",
+      "destination": "/safety-quality/quality-assurance/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/behavioural-safety",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/behavioural-safety",
+      "destination": "/safety-quality/",
+      "permanent": false
+    },
+    {
+      "source": "/health-safety/monitoring",
+      "destination": "/safety-quality/quality-assurance/",
+      "permanent": false
+    },
+    {
+      "source": "/safety-quality/monitoring",
+      "destination": "/safety-quality/quality-assurance/",
+      "permanent": false
     },
     {
       "source": "/news/:id",
-      "destination": "/news",
-      "permanent": true
+      "destination": "/insights/",
+      "permanent": false
     }
   ],
   "rewrites": [
@@ -69,8 +209,27 @@
       "destination": "/server/server.js"
     },
     {
-      "source": "/((?!api/).*)",
-      "destination": "/index.html"
+      "source": "/admin/:path*",
+      "destination": "/admin-shell.html"
+    },
+    {
+      "source": "/apply",
+      "destination": "/careers/jobs/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ]
     }
   ]
 }
