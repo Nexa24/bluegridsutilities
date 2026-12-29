@@ -77,17 +77,36 @@ for(const [,title,summary] of app.split('const policyList = [')[1].split('\n]')[
 for(const [k,t] of Object.entries({project:'Discuss a project',street:'Work on my street',general:'General enquiries',recruitment:'Recruitment enquiries',existing:'Existing projects',supplier:'Supplier enquiries',other:'Other enquiries'}))meta['contact/'+k]=[t,'Contact Bluegrid Utilities about '+t.toLowerCase()+'. Find the right email address or prepare your message here.','maylands-building']
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;')
 const base='https://www.bluegridutilities.com'
+// Use a small square brand mark on every shared URL. Keep SEO and on-page photos independent.
+const shareFile='bluegrid-share.png'
+const shareImage=base+'/img/'+shareFile
+const shareAlt='Bluegrid Utilities logo'
+fs.copyFileSync(shareFile,output+'img/'+shareFile)
+function shareCopy(key,pageTitle){
+ const brand='Bluegrid Utilities'
+ if(key==='home')return [brand,'Water metering & civils']
+ const [section,detail]=key.split('/')
+ const [label,role]=pageTitle.split(' | ')
+ if(section==='team' && detail && role)return [label+' | '+brand,role]
+ if(section==='vacancies' && detail && detail!=='closed')return [label.split(' – ')[0]+' | '+brand,role || 'Current vacancies']
+ const topics={contact:'Contact',services:'Services',safety:'Safety',policies:'Policies',insights:'Inside Bluegrid',careers:'Careers',vacancies:'Careers',gallery:'Gallery'}
+ const captions={contact:'Talk to our team',services:'Water metering & civils',safety:'Safety and quality on site',policies:'Policies and statements',insights:'Field notes and guides',careers:'Working at Bluegrid',vacancies:'Current vacancies',gallery:'Our crews at work'}
+ if(topics[section])return [topics[section]+' | '+brand,detail?label:captions[section]]
+ return [brand,label]
+}
 for(const [key,path] of Object.entries(routes)){
  if(!meta[key])throw Error('Missing metadata '+key)
  let [title,desc,pic='field-team']=meta[key]
  if(!/\.(?:webp|jpe?g)$/.test(pic))pic+='.webp'
  if(!fs.existsSync('client/dist/img/'+pic))throw Error(pic)
+ const [shareTitle,shareDesc]=shareCopy(key,title)
  title+=' | Bluegrid Utilities'
- meta[key]=[title,desc,pic]
+ meta[key]=[title,desc,shareFile,shareTitle,shareDesc]
  let [section,detail]=key.split('/')
  const view=ref[section]||(detail&&({team:'profile',safety:'standard',insights:'article',vacancies:'role',services:'service'})[section])||section
  const head=['<!-- page-meta -->','<title>'+escape(title)+'</title>','<meta name="description" content="'+escape(desc)+'">','<link rel="canonical" href="'+base+path+'">',
- ...Object.entries({title,description:desc,image:base+'/img/'+pic,url:base+path,site_name:'Bluegrid Utilities',type:'website',locale:'en_GB'}).map(([k,v])=>'<meta property="og:'+k+'" content="'+escape(v)+'">'),'<meta name="twitter:card" content="summary_large_image">','<!-- end-meta -->'].join('\n')
+ ...Object.entries({title:shareTitle,description:shareDesc,image:shareImage,'image:type':'image/png','image:width':'256','image:height':'256','image:alt':shareAlt,url:base+path,site_name:'Bluegrid Utilities',type:'website',locale:'en_GB'}).map(([k,v])=>'<meta property="og:'+k+'" content="'+escape(v)+'">'),
+ '<meta name="twitter:card" content="summary">','<meta name="twitter:image" content="'+shareImage+'">','<meta name="twitter:image:alt" content="'+shareAlt+'">','<!-- end-meta -->'].join('\n')
  let html=root.replace(/<title>.*?<\/title>/,head).replace(/<div [^>]*data-view="([^"]+)"[^>]*>/g,(tag,name)=>tag.replace(' hidden','').slice(0,-1)+(name===view?'>':' hidden>'))
  if(section==='policies'&&detail)html=html.replace('<details id="policy-'+detail+'"','<details open id="policy-'+detail+'"')
  if(view!=='home')html=html.replace('fetchpriority="high"','loading="lazy"')

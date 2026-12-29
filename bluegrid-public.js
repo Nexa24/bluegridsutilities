@@ -1037,12 +1037,12 @@ function route(){
  $('.guide12 h1').textContent=({process:'Your application, step by step',induction:'Training and induction','payment-warning':'Recruitment safety'})[key]||''
  if(['coverage','sectors','capabilities','process','induction','payment-warning'].includes(key))el.setAttribute('aria-label',bluegridMetadata[routeId][0])
  else el.removeAttribute('aria-label')
- const meta=bluegridMetadata[routeId]
- document.title=meta[0]
- for(const name of ['description','og:description','og:title','og:url','og:image']){
-  const value=name==='og:title'?meta[0]:name==='og:url'?base+routes[routeId]:name==='og:image'?base+'/img/'+meta[2]:meta[1]
-  document.querySelector('meta[name="'+name+'"],meta[property="'+name+'"]').content=value
- }
+ const [title,description,,shareTitle=title,shareDescription=description]=bluegridMetadata[routeId]
+ document.title=title
+ document.querySelector('meta[name="description"]').content=description
+ document.querySelector('meta[property="og:title"]').content=shareTitle
+ document.querySelector('meta[property="og:description"]').content=shareDescription
+ document.querySelector('meta[property="og:url"]').content=base+routes[routeId]
  document.querySelector('link[rel="canonical"]').href=base+routes[routeId]
  let focus=Object.hasOwn(refViews,key)&&!['process','induction','payment-warning','coverage','sectors','capabilities'].includes(key)?byId(key):el
  if(key==='policies'&&policyKeys.includes(slug)){
