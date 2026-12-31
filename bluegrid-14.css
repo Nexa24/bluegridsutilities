@@ -3185,3 +3185,42 @@ footer.foot12{
 @media(max-width:360px){
  #role #application p.job-ref{font-size:.9rem}
 }
+
+/* Bluegrid v19 - page actions and touch targets */
+#content :is(.textlink,a.forward,.safe14 a):not(.crumbs *,form *,p:not(.safe14) a:not(.gallery-jump),[href^="mailto:"],[href^="tel:"]){
+ display:inline-flex;align-items:center;justify-content:center;gap:.75rem;
+ width:fit-content;min-width:0;max-width:100%;min-height:46px;padding:.7rem 1.12rem;
+ border:1.5px solid var(--action-edge,transparent);border-radius:2rem;
+ background:var(--action-bg,var(--navy));color:var(--action-ink,white);
+ font:700 .95rem/1.3 Arial,sans-serif;text-align:center;text-wrap:balance;
+ white-space:normal;overflow-wrap:anywhere;text-decoration:none;cursor:pointer
+}
+#content :is(.jobLinks12,.crew12,.leadership) .textlink,#content .safe14 a,#content .galleryLink12{
+ --action-bg:white;--action-ink:var(--blue);--action-edge:currentColor;--action-tip:currentColor
+}
+#content :is(.textlink,a.forward,.safe14 a):is(:hover,:focus-visible){
+ --action-bg:var(--blue);--action-ink:white;--action-edge:transparent;--action-tip:white
+}
+#content :is(.textlink,a.forward,.safe14 a,.reelBar button):focus-visible{
+ outline:3px solid #e98027;outline-offset:2px;box-shadow:0 0 0 2px white
+}
+#content :is(.textlink,a.forward):not(.crumbs *,form *,p *,[href^="mailto:"],[href^="tel:"])>svg{display:none}
+#content :is(.textlink,a.forward,.safe14 a):not(.crumbs *,form *,p:not(.safe14) a:not(.gallery-jump),[href^="mailto:"],[href^="tel:"])::after{
+ content:"";flex:none;width:1.15rem;height:1rem;background:var(--action-tip,#81ddff);
+ clip-path:polygon(0 43%,73% 43%,44% 12%,55% 0,100% 50%,55% 100%,44% 88%,73% 57%,0 57%)
+}
+#content .safe14 span{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem;min-width:0}
+#content .jobLinks12{gap:.85rem}
+#content .linehead:has(>.forward){flex-wrap:wrap}
+#stories12 article,#standard-list>div{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start}
+#standard-list p{margin-bottom:1.2rem}
+#content :is(#stories12 article,#standard-list>div)>a.textlink{position:static;margin-top:auto}
+#content :is(#stories12 article,#standard-list>div)>a.textlink::before{content:"";position:absolute;inset:0;z-index:1}
+#content :is(#stories12 article,#standard-list>div):hover h3{color:var(--blue)}
+#stories12 .zoom-tile>svg{z-index:2;pointer-events:auto;background:var(--navy);width:44px;height:44px}
+#content .reel13 .reelBar{background:linear-gradient(transparent,#071e36ed 70%)}
+#content .reel13 .reelBar button{color:var(--navy);background:white}
+#content .reel13 .reelBar button:is(:hover,:focus-visible){color:white;background:var(--blue)}
+@media(max-width:760px){
+ #content #home :is(#stories12 a.textlink,.galleryLink12){max-width:calc(100% - 32px)}
+}
