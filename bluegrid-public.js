@@ -114,6 +114,10 @@ const members=[
  bio:'Albert helps the office and field teams work from the same information. He follows up on missing details, records changes and helps prepare the evidence contractors need when a job is finished.',
  tasks:['Check appointment details, work orders and crew information.','Track actions and follow up on missing site records.','Organise completion information and flag jobs that need another visit.'],
  handover:'Albert coordinates daily updates with Benjamin and checks details with the supervisor when a photograph or work order needs clarification.'},
+ {id:'mridhul-manoj-kumar',name:'Mridhul Manoj Kumar',role:'Utilities Infrastructure Engineer (Water) – Field Team Leader',photo:'leadership/mridhul-manoj-kumar.webp',initials:'MMK',tone:'azure',area:'Field operations',
+ summary:'Mridhul leads a water metering crew, surveys sites and works with supervisors to plan installations and check reinstatement quality.',
+ tasks:['Survey the site and check how residents will get past the work area.','Brief the crew and check the tools and materials needed for each installation.','Check the finished surface with the supervisor and record the completed work.'],
+ handover:'We’re proud to welcome Mridhul to Bluegrid. When conditions on site differ from the plan, the field team leader brings the crew’s observations back to operations so the team can agree a safe way forward.'},
 {"id": "paula", "name": "Paula Manta", "role": "Supervisor", "initials": "PM", "tone": "indigo", "photo": "", "area": "Site supervision", "summary": "Paula checks access, briefs team leaders and helps crews resolve issues on the street.", "bio": "A work order can show where to fit a meter without showing how a resident gets to their front door. Paula walks through the job with the team leader and checks how people will get past while the footway is open.", "tasks": ["Review the planned work and any arrangements already made with residents.", "Check signs, barriers and access for pushchairs, wheelchairs and deliveries.", "Pause the job if the crew cannot keep a safe route open and agree what needs to change.", "Walk the finished section with the team leader and check the path is clear."], "handover": "If the crew needs to come back, Paula explains what prevented the installation and what the next team will need. Operations can then arrange access before booking another visit."},
 {"id": "cosmin-fica", "name": "Cosmin Fica", "role": "Supervisor", "initials": "CF", "tone": "indigo", "photo": "", "area": "Site supervision", "summary": "Cosmin reviews the installation and surface repair with team leaders before handover.", "bio": "When an excavation reveals a different pipe route or surface build-up, the team leader needs a decision before work continues. Cosmin checks the conditions against the agreed scope and takes any proposed change back to operations.", "tasks": ["Review the work order, equipment and materials with the team leaders.", "Check the position of the chamber and the condition of the surrounding footway.", "Inspect the cover level and the edges of the repair while the crew is still on site.", "Identify any missing evidence or corrective work before the job is closed."], "handover": "Cosmin brings outstanding items to the project team with a clear account of what the crew found, what they completed and which decision is still needed."},
 {"id": "ben-rollason", "name": "Ben Rollason", "role": "Team Leader", "initials": "BR", "tone": "lagoon", "photo": "", "area": "BIP partner crews", "summary": "Ben leads a crew through the day’s work, from the first briefing to the final site check.", "bio": "The team leader turns a work order into a plan the crew can carry out at the property. That includes agreeing who will set out the work area, who will carry out each task and when the supervisor needs to attend.", "tasks": ["Check the location and boundaries of the job with the supervisor.", "Allocate tasks according to training, equipment and conditions on site.", "Keep pedestrian routes clear and check the site again as the work changes.", "Review the finished surface and account for all tools and barriers."], "handover": "Both team leaders work with the supervisors. If the job changes, the crew makes the area safe and explains what it has found before proceeding."},
@@ -718,7 +722,12 @@ $('#ld-feature').innerHTML=leaders.map(p=>
  '<p class="intro">'+p.summary+'</p><span class="view-person">View profile</span></a>').join('')
 $('#contacts-leadership').innerHTML=leaders.slice(1).map(p=>
  '<a href="#team/'+p.id+'">'+portrait(p)+'<span><b>'+p.name+'</b>'+p.role+'</span></a>').join('')
-$('#ld-site').innerHTML=members.slice(3,5).map(profileEntry).join('')
+const fieldLead=members.find(p=>p.id==='mridhul-manoj-kumar')
+$('#ld-feature').insertAdjacentHTML('beforeend',
+ '<a class="field-lead" href="#team/'+fieldLead.id+'">'+portrait(fieldLead)+
+ '<div><h2>'+fieldLead.name+'</h2><p class="position">'+fieldLead.role+'</p></div>'+
+ '<p class="intro">'+fieldLead.summary+'</p><span class="btn">View profile '+svg('ahead')+'</span></a>')
+$('#ld-site').innerHTML=members.filter(p=>p.area==='Site supervision').map(profileEntry).join('')
 const partner=id=>members.find(person=>person.id===id)
 const sumin=partner('sumin-regmi')
 $('#leads8').innerHTML=[partner('ben-rollason'),{...sumin,role:'Team Leader'}].map(profileEntry).join('')
@@ -727,6 +736,7 @@ const leadershipFocus={
  'selbert-george':['Deciding which projects to take on','Planning with delivery partners','contact/project','Discuss a project'],
  'benjamin-trueman':['Preparing for the day’s work','When the schedule changes','delivery','Follow a work order'],
  'albert-dsilva':['Keeping job records up to date','From the crew to the office','services/delivery','Project coordination'],
+ 'mridhul-manoj-kumar':['Leading a water metering crew','Working with operations','footway','Follow an installation'],
  'paula':['Supervising work on the street','When a crew needs support','safety','Our site standards'],
  'field-operatives':['On a meter installation','At the end of each visit','work','See the work on site']
 }
@@ -738,7 +748,7 @@ function renderProfile(p){
  const art=useScene?'<figure class="reel13" role="group" aria-roledescription="carousel" aria-label="Photographs of the work" data-reel="'+(p.role==='Supervisor'?'supervisors':'crew')+'"></figure>':portrait(p,true)
  $('#profile').innerHTML='<div class="wrap ld-return">'+link('team','All team members','ld-back')+'</div>'+
  '<section class="ld-hero '+p.tone+(useScene?' ld-has-photo':'')+'"><div class="wrap">'+
- art+'<div class="ld-bio"><p class="ld-label">'+p.area+'</p><h1>'+p.name+'</h1><p class="ld-role">'+p.role+'</p><p class="ld-copy">'+p.bio+'</p></div></div></section>'+
+ art+'<div class="ld-bio"><p class="ld-label">'+p.area+'</p><h1>'+p.name+'</h1><p class="ld-role">'+p.role+'</p><p class="ld-copy">'+(p.bio||p.summary)+'</p></div></div></section>'+
  '<section class="wrap ld-tasks"><div><h2>'+heading+'</h2>'+list(p.tasks)+'</div><div><h2>'+collab+'</h2><p>'+p.handover+'</p>'+link(path,action,'btn')+'</div></section>'+
  '<div class="wrap ld-more">'+link('team','All team members','ld-back')+link('team/'+next.id,'Next profile · '+next.name,'ld-next')+'</div>'
  if(useScene)initReel($('#profile [data-reel]'))
@@ -935,6 +945,7 @@ const routes={
  "team/selbert-george": "/company/leadership/selbert-george/",
  "team/benjamin-trueman": "/company/leadership/benjamin-trueman/",
  "team/albert-dsilva": "/company/leadership/albert-dsilva/",
+ "team/mridhul-manoj-kumar": "/company/leadership/mridhul-manoj-kumar/",
  "team/paula": "/company/leadership/paula/",
  "team/cosmin-fica": "/company/leadership/cosmin-fica/",
  "team/ben-rollason": "/company/leadership/ben-rollason/",

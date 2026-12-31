@@ -3228,3 +3228,27 @@ footer.foot12{
 @media(max-width:760px){
  #content #home :is(#stories12 a.textlink,.galleryLink12){max-width:calc(100% - 32px)}
 }
+
+/* Field operations profile below the office leadership cards */
+#team #ld-feature{row-gap:0}
+#team .field-lead{
+ display:grid;grid-column:1/-1;grid-template-columns:auto minmax(0,1fr) auto;
+ align-items:center;gap:.65rem clamp(1.5rem,3vw,3rem);text-decoration:none;
+ border-top:1px solid #c5d1dd;padding-top:2rem;margin-top:2rem
+}
+#team .field-lead .avatar{grid-row:1/3;width:clamp(8rem,11vw,11rem)}
+#team .field-lead h2{font-size:clamp(1.4rem,2vw,1.85rem);line-height:1.15;letter-spacing:-.035em}
+#team .field-lead .position{color:var(--blue);font-weight:700;line-height:1.38;margin-top:.4rem;text-wrap:balance}
+#team .field-lead .intro{grid-column:2;max-width:62ch;line-height:1.55}
+#team .field-lead .btn{grid-row:1/3;grid-column:3;gap:.8rem;border-radius:2rem}
+#team .field-lead:is(:hover,:focus-visible) .btn{background:var(--navy);color:white}
+@media(max-width:800px){
+ #team .field-lead{grid-template-columns:auto minmax(0,1fr);margin-top:0;padding-block:1.6rem;gap:1rem}
+ #team .field-lead .avatar{width:clamp(5rem,23vw,8rem);grid-row:1}
+ #team .field-lead h2{font-size:1.32rem}
+ #team .field-lead .intro,#team .field-lead .btn{grid-column:1/-1;grid-row:auto;justify-self:start}
+}
+@media(max-width:440px){
+ #team .field-lead>div:not(.avatar){display:contents}
+ #team .field-lead .position{grid-column:1/-1;margin-top:0;text-wrap:pretty}
+}

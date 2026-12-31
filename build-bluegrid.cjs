@@ -82,6 +82,8 @@ const shareFile='bluegrid-share.png'
 const shareImage=base+'/img/'+shareFile
 const shareAlt='Bluegrid Utilities logo'
 fs.copyFileSync(shareFile,output+'img/'+shareFile)
+fs.mkdirSync(output+'img/leadership',{recursive:true})
+fs.copyFileSync('mridhul-manoj-kumar.webp',output+'img/leadership/mridhul-manoj-kumar.webp')
 function shareCopy(key,pageTitle){
  const brand='Bluegrid Utilities'
  if(key==='home')return [brand,'Water metering & civils']
