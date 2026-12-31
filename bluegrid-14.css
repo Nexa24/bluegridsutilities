@@ -3213,7 +3213,11 @@ footer.foot12{
 #content .jobLinks12{gap:.85rem}
 #content .linehead:has(>.forward){flex-wrap:wrap}
 #stories12 article,#standard-list>div{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:flex-start}
-#standard-list p{margin-bottom:1.2rem}
+#content #standard-list>div>p{margin-bottom:1.2rem}
+@media(min-width:820px){
+ #content .safe14{align-items:center}
+ #content .safe14 svg{margin-top:0}
+}
 #content :is(#stories12 article,#standard-list>div)>a.textlink{position:static;margin-top:auto}
 #content :is(#stories12 article,#standard-list>div)>a.textlink::before{content:"";position:absolute;inset:0;z-index:1}
 #content :is(#stories12 article,#standard-list>div):hover h3{color:var(--blue)}
