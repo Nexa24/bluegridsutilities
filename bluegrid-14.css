@@ -3252,3 +3252,14 @@ footer.foot12{
  #team .field-lead>div:not(.avatar){display:contents}
  #team .field-lead .position{grid-column:1/-1;margin-top:0;text-wrap:pretty}
 }
+
+/* Team directory */
+#team .manager .view-person.btn{display:inline-flex;gap:.8rem;border-radius:2rem;background:var(--blue);color:white;text-decoration:none;justify-self:start}
+#team .manager:is(:hover,:focus-visible) .view-person.btn{background:var(--navy)}
+#team #leads8{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.4rem clamp(2rem,4vw,4rem);margin-block:2rem}
+#team .leader-group{min-width:0}
+#team .leader-group .eyeline{margin:0 0 .85rem;color:var(--blue)}
+#team .leader-group .ld-row{align-content:start}
+@media(max-width:760px){
+ #team #leads8{grid-template-columns:1fr;row-gap:2rem}
+}

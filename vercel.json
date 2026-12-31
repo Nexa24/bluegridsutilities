@@ -3,6 +3,26 @@
   "outputDirectory": "client/dist",
   "redirects": [
     {
+      "source": "/company/leadership/nirmal",
+      "destination": "/company/leadership/",
+      "permanent": false
+    },
+    {
+      "source": "/company/leadership/nirmal/",
+      "destination": "/company/leadership/",
+      "permanent": false
+    },
+    {
+      "source": "/company/leadership/sreehari",
+      "destination": "/company/leadership/",
+      "permanent": false
+    },
+    {
+      "source": "/company/leadership/sreehari/",
+      "destination": "/company/leadership/",
+      "permanent": false
+    },
+    {
       "source": "/career",
       "destination": "/careers/",
       "permanent": false
