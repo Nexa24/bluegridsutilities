@@ -242,21 +242,11 @@ function openPhotos(group,tile,play=false){
  playPhotos(play)
  $('#closePhoto').focus({preventScroll:true})
 }
-function openBySource(file){
- const tile=sortedTiles.find(t=>sourceOf(t)==='/img/'+file)
- const group=footwayTiles.includes(tile)?footwayTiles:sortedTiles
- openPhotos(group,tile)
-}
 for(const tile of sortedTiles){
  if(!tile.querySelector('svg'))tile.querySelector('span').insertAdjacentHTML('beforeend',svg('expand'))
  tile.setAttribute('aria-haspopup','dialog')
  tile.setAttribute('aria-label','View photograph of '+tile.textContent.trim().toLowerCase())
  tile.onclick=()=>openPhotos(filtered,tile)
-}
-for(const button of all('[data-field]')){
- button.insertAdjacentHTML('beforeend',svg('expand'))
- button.setAttribute('aria-haspopup','dialog')
- button.onclick=()=>openBySource(button.dataset.field+'.webp')
 }
 function changePhoto(delta){playPhotos(false);selectImage(photoIndex+delta)}
 function swipePhotos(area,change){
@@ -468,7 +458,6 @@ function featureAt(next){
  pic.sizes='100vw'
  pic.srcset=sourceSetFor(featurePhotos[current],item.image.replace('.webp',''))
  pic.src='/img/'+item.image
- $('.hero-enlarge').setAttribute('aria-label','View full photograph of '+item.alt.toLowerCase())
  const reveal=()=>{if(features[current]===item)$('.lead-image').replaceChildren(pic)}
  if(pic.complete&&pic.naturalWidth)reveal()
  else pic.onload=reveal
@@ -480,8 +469,6 @@ function featureAt(next){
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)copy.animate([{opacity:.45,transform:'translateY(9px)'},{opacity:1,transform:'none'}],{duration:320})
 }
 const featurePhotos=photosFor(features.map(f=>f.image.replace('.webp','')))
-$('.hero-enlarge').onclick=()=>openPhotos(featurePhotos,featurePhotos[current])
-$('.lead-image').onclick=()=>$('.hero-enlarge').click()
 swipePhotos($('#main-feature'),step=>featureAt(current+step))
 $('#lead-back').onclick=()=>featureAt(current-1)
 $('#lead-next').onclick=()=>featureAt(current+1)
